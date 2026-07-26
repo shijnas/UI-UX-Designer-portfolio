@@ -99,9 +99,15 @@
         `translate3d(-50%,-50%,0) perspective(1200px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
     }
 
-    // Scroll hint
+    // Scroll hint: visible from start to near-end (fades out smoothly between 85% and 100% progress)
     const sh = $('cin-scroll-hint');
-    if (sh) sh.style.opacity = p >= S.slideStart ? '0' : '1';
+    if (sh) {
+      if (p >= 0.85) {
+        sh.style.opacity = lerp(1, 0, prog(p, 0.85, 1.0)).toFixed(3);
+      } else {
+        sh.style.opacity = '1';
+      }
+    }
 
     // ── SCENE 2 · Phone slides to homepage ───────────────
         if (p >= S.slideStart) {
