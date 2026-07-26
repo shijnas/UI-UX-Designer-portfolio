@@ -173,19 +173,13 @@
       return config;
     }).filter(Boolean);
     
-    // Keep the mobile Safari memory footprint bounded. Desktop retains the
-    // original eager behavior so hover previews remain unchanged there.
-    if (window.innerWidth > 1024) {
-      registry.forEach(config => mountIframe(config));
-      return;
-    }
-
     // ────────────────────────────────────────────────────────────
-    // MOBILE: Pure IntersectionObserver-Driven Lifecycle Manager
+    // Pure IntersectionObserver-Driven Lifecycle Manager (All Devices)
     //   • ZERO scroll event listeners and ZERO layout reads on scroll thread
     //   • 100% native asynchronous browser events for 60fps/120fps scrolling
-    //   • Preloads dynamically when containers are within 60% of viewport
-    //   • Hard-abort unmounts (src=about:blank) to instantly release RAM
+    //   • Desktop uses generous 120% margin to ensure hover previews load ahead
+    //   • Mobile/Tablet uses 60% margin to keep memory footprint low
+    //   • Hard-abort unmounts (src=about:blank) to instantly release VRAM & CPU
     // ────────────────────────────────────────────────────────────
     function mountIframe(config) {
       if (config.activeIframe) return;
@@ -215,6 +209,9 @@
     const activeConfigs = new Set();
     let transitionTimer = null;
 
+    const isDesktop = window.innerWidth > 1024;
+    const observerMargin = isDesktop ? '120% 0px 120% 0px' : '60% 0px 60% 0px';
+
     const visibilityObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         const container = entry.target;
@@ -243,7 +240,7 @@
         }, 150);
       }
     }, {
-      rootMargin: '60% 0px 60% 0px', // 60% of viewport height buffer above/below
+      rootMargin: observerMargin,
       threshold: 0
     });
 
