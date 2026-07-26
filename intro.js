@@ -213,6 +213,12 @@
     const observerMargin = isDesktop ? '120% 0px 120% 0px' : '60% 0px 60% 0px';
 
     const visibilityObserver = new IntersectionObserver((entries) => {
+      // If mobile view (<= 768px), do not load any iframes, and ensure they are all unmounted
+      if (window.innerWidth <= 768) {
+        registry.forEach(unmountIframe);
+        return;
+      }
+
       entries.forEach(entry => {
         const container = entry.target;
         const config = registry.find(c => c.container === container);

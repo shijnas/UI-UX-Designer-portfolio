@@ -1079,20 +1079,30 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Run scaling on load, resize, and orientation change (debounced to save CPU/GPU cycles)
+    // Run scaling on load, resize, and orientation change (only for desktop/tablet viewports)
     let resizeTimeout;
     window.addEventListener('resize', () => {
-      clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(scaleIframes, 150);
+      if (window.innerWidth > 768) {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(scaleIframes, 150);
+      }
     });
-    window.addEventListener('load', scaleIframes);
-    window.scaleIframes = scaleIframes; // Expose globally to trigger on lazy load
-    scaleIframes();
-    
-    // Fallback trigger after short delays to ensure final dimensions are computed after dynamic contents load
-    setTimeout(scaleIframes, 500);
-    setTimeout(scaleIframes, 1500);
-    setTimeout(scaleIframes, 3000);
+
+    if (window.innerWidth > 768) {
+      window.addEventListener('load', scaleIframes);
+      scaleIframes();
+
+      // Fallback trigger after short delays to ensure final dimensions are computed after dynamic contents load
+      setTimeout(scaleIframes, 500);
+      setTimeout(scaleIframes, 1500);
+      setTimeout(scaleIframes, 3000);
+    }
+
+    window.scaleIframes = () => {
+      if (window.innerWidth > 768) {
+        scaleIframes();
+      }
+    }; // Expose globally to trigger on lazy load
 
     // ==========================================================================
     // GPU Optimization: Pause CSS animations when offscreen

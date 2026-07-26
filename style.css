@@ -3514,16 +3514,17 @@ body.light-theme .phone-screen-iframe {
 /* ============================================================
    Mobile Showcase: Non-interactive Project Previews (max-width: 768px)
    ============================================================ */
+/* Desktop: hide the static screenshots inside the mock phones */
+@media (min-width: 769px) {
+  .phone-screen-screenshot {
+    display: none !important;
+  }
+}
+
 @media (max-width: 768px) {
   /* 1. Disable all pointer/touch events on mockup previews */
   .project-phones-wrapper,
-  .project-image-wrapper,
-  .phone-screen-container iframe,
-  .mac-screen-container iframe,
-  .travel-screen-container iframe,
-  .health-screen-container iframe,
-  .ezio-screen-container iframe,
-  .gametesting-screen-container iframe {
+  .project-image-wrapper {
     pointer-events: none !important;
     user-select: none !important;
     touch-action: none !important;
@@ -3549,6 +3550,31 @@ body.light-theme .phone-screen-iframe {
   /* 4. Ensure mock phones are horizontally centered in their grid cells */
   .mock-phone {
     margin: 0 auto !important;
+  }
+
+  /* 5. Food app: show static images and hide empty iframes */
+  .phone-screen-iframe {
+    display: none !important;
+  }
+  .phone-screen-screenshot {
+    display: block !important;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  .phone-screen-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* 6. Other apps: hide empty iframe container boxes to reveal background mockups */
+  .mac-screen-container,
+  .travel-screen-container,
+  .health-screen-container,
+  .ezio-screen-container,
+  .gametesting-screen-container {
+    display: none !important;
   }
 }
 
