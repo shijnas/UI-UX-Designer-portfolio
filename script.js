@@ -281,11 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const statusTime = document.getElementById('statusTime');
   const unlockedTime = document.getElementById('unlockedTime');
 
-  // Slide to unlock elements
-  const sliderThumb = document.getElementById('sliderThumb');
-  const sliderContainer = document.getElementById('sliderContainer');
-  const sliderBgGlow = document.querySelector('.slider-bg-glow');
-  const sliderText = document.getElementById('sliderText');
+  const phoneSwipeUp = document.getElementById('phoneSwipeUp');
 
   // Face ID elements
   const lockIcon = document.getElementById('lockIcon');
@@ -303,35 +299,25 @@ document.addEventListener('DOMContentLoaded', () => {
     iphoneContainer.classList.add('float-idle');
   }
 
-  // --- 6a. Live iOS Clock & Date ---
+  // --- 6a. Clock in the visitor's device time zone ---
+  let clockTimer;
   function updateIosTime() {
     const now = new Date();
-    
-    // Time (HH:MM)
-    let hours = now.getHours();
-    let minutes = now.getMinutes();
-    hours = hours < 10 ? '0' + hours : hours;
-    minutes = minutes < 10 ? '0' + minutes : minutes;
-    const timeStr = `${hours}:${minutes}`;
-    
-    if (lockscreenTime) lockscreenTime.textContent = timeStr;
-    if (statusTime) statusTime.textContent = timeStr;
-    if (unlockedTime) unlockedTime.textContent = timeStr;
+    const time = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    const date = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    if (lockscreenTime) lockscreenTime.textContent = time;
+    if (statusTime) statusTime.textContent = time;
+    if (unlockedTime) unlockedTime.textContent = time;
+    if (lockscreenDate) lockscreenDate.textContent = date;
 
-    // Date
-    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    
-    const dayName = days[now.getDay()];
-    const monthName = months[now.getMonth()];
-    const dateNum = now.getDate();
-    
-    if (lockscreenDate) {
-      lockscreenDate.textContent = `${dayName}, ${monthName} ${dateNum}`;
-    }
+    clearTimeout(clockTimer);
+    clockTimer = setTimeout(updateIosTime, 60000 - now.getTime() % 60000);
   }
   updateIosTime();
-  setInterval(updateIosTime, 60000); // Update every minute
+  window.addEventListener('focus', updateIosTime);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) updateIosTime();
+  });
 
   // --- 6b. 3D Interaction & Spring Animation (LERP) ---
   let targetRotateX = 0;
@@ -390,8 +376,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (iphoneContainer) {
     iphoneContainer.addEventListener('mousemove', (e) => {
-      if (isDragging) return;
-      if (sliderContainer?.contains(e.target)) {
+      if (swipeStart) return;
+      if (phoneSwipeUp?.contains(e.target)) {
         isHovered = false;
         targetRotateX = 0;
         targetRotateY = 0;
@@ -423,144 +409,41 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- 6c. Slider: Slide to Open Portfolio (Pointer + Touch + Keyboard) ---
-  let isDragging = false;
+  // --- 6c. Swipe up from the home indicator ---
+  let swipeStart = null;
+  let ignorePointerClick = false;
   let isUnlocking = false;
-  let activePointerId = null;
-  let startX = 0;
-  let startedOnThumb = false;
-  let maxDrag = 0;
-  let currentDragX = 0;
 
-  if (sliderThumb && sliderContainer) {
-    const resetSlider = () => {
-      currentDragX = 0;
-      sliderThumb.setAttribute('aria-valuenow', '0');
-      sliderThumb.style.transition = 'transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1)';
-      sliderThumb.style.transform = 'translateX(0)';
-      if (sliderBgGlow) {
-        sliderBgGlow.style.transition = 'width 0.3s';
-        sliderBgGlow.style.width = '0';
-      }
-      if (sliderText) {
-        sliderText.style.transition = 'opacity 0.3s';
-        sliderText.style.opacity = '1';
-      }
-    };
-
-    const completeSliderUnlock = () => {
-      const trackWidth = sliderContainer.clientWidth || 180;
-      const thumbWidth = sliderThumb.clientWidth || 32;
-      const targetX = Math.max(0, trackWidth - thumbWidth - 6);
-      currentDragX = targetX;
-      sliderThumb.setAttribute('aria-valuenow', '100');
-      sliderThumb.style.transition = 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)';
-      sliderThumb.style.transform = `translateX(${targetX}px)`;
-      if (sliderBgGlow) {
-        sliderBgGlow.style.transition = 'width 0.2s';
-        sliderBgGlow.style.width = '100%';
-      }
-      if (sliderText) {
-        sliderText.style.transition = 'opacity 0.2s';
-        sliderText.style.opacity = '0';
-      }
-      triggerFaceIDUnlock();
-    };
-
-    const startDrag = (e) => {
-      if (!e.isPrimary || e.button !== 0 || isDragging) return;
-      if (isUnlocking || (iphoneScreen && iphoneScreen.classList.contains('unlocked'))) return;
-      isDragging = true;
-      activePointerId = e.pointerId;
-      startX = e.clientX;
-      startedOnThumb = sliderThumb.contains(e.target);
-      currentDragX = 0;
-
-      // Keep the 3D phone steady while dragging so slider geometry never shifts
+  if (phoneSwipeUp) {
+    phoneSwipeUp.addEventListener('pointerdown', (event) => {
+      if (!event.isPrimary || event.button !== 0 || isUnlocking) return;
+      swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      ignorePointerClick = false;
       isHovered = false;
       targetRotateX = 0;
       targetRotateY = 0;
-      currentRotateX = 0;
-      currentRotateY = 0;
-      if (iphone3DWrapper) iphone3DWrapper.style.transform = '';
-      if (iphoneContainer) iphoneContainer.classList.remove('float-idle');
-
-      const trackRect = sliderContainer.getBoundingClientRect();
-      const thumbRect = sliderThumb.getBoundingClientRect();
-      maxDrag = Math.max(40, Math.round(trackRect.width - thumbRect.width - 6));
-      sliderThumb.style.transition = 'none';
-      if (sliderBgGlow) sliderBgGlow.style.transition = 'none';
-      if (sliderContainer.setPointerCapture) {
-        try { sliderContainer.setPointerCapture(e.pointerId); } catch {}
-      }
-      window.addEventListener('pointermove', doDrag, true);
-      window.addEventListener('pointerup', endDrag, true);
-      window.addEventListener('pointercancel', cancelDrag, true);
-      e.preventDefault();
-    };
-
-    const cleanupDragListeners = () => {
-      window.removeEventListener('pointermove', doDrag, true);
-      window.removeEventListener('pointerup', endDrag, true);
-      window.removeEventListener('pointercancel', cancelDrag, true);
-      if (sliderContainer.hasPointerCapture?.(activePointerId)) {
-        sliderContainer.releasePointerCapture(activePointerId);
-      }
-      activePointerId = null;
-    };
-
-    const doDrag = (e) => {
-      if (!isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
-      let deltaX = e.clientX - startX;
-      if (deltaX < 0) deltaX = 0;
-      if (deltaX > maxDrag) deltaX = maxDrag;
-      currentDragX = deltaX;
-
-      sliderThumb.style.transform = `translateX(${deltaX}px)`;
-      const percent = maxDrag > 0 ? deltaX / maxDrag : 0;
-      sliderThumb.setAttribute('aria-valuenow', String(Math.round(percent * 100)));
-      if (sliderBgGlow) sliderBgGlow.style.width = `${percent * 100}%`;
-      if (sliderText) sliderText.style.opacity = `${Math.max(0, 1 - percent * 1.4)}`;
-    };
-
-    const cancelDrag = (e) => {
-      if (!isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
-      isDragging = false;
-      cleanupDragListeners();
-      resetSlider();
-    };
-
-    const endDrag = (e) => {
-      if (!isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
-      isDragging = false;
-      cleanupDragListeners();
-
-      const releaseOffset = e.clientX - startX;
-      if (releaseOffset >= maxDrag * 0.7) {
-        completeSliderUnlock();
-      } else if (Math.abs(releaseOffset) < 6 && currentDragX < 6 && startedOnThumb) {
-        // Click/tap fallback on the arrow for visitors who cannot drag
-        completeSliderUnlock();
-      } else {
-        resetSlider();
-      }
-    };
-
-    sliderContainer.addEventListener('pointerdown', startDrag);
-    sliderContainer.addEventListener('lostpointercapture', cancelDrag);
-    sliderThumb.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space' || e.key === 'ArrowRight') {
-        e.preventDefault();
-        e.stopPropagation();
-        if (iphoneScreen && !iphoneScreen.classList.contains('unlocked')) {
-          completeSliderUnlock();
-        }
-      }
+      iphoneContainer?.classList.remove('float-idle');
+      phoneSwipeUp.setPointerCapture(event.pointerId);
     });
-    sliderThumb.addEventListener('keyup', (e) => {
-      if (e.key === ' ' || e.code === 'Space') {
-        e.preventDefault();
-      }
+
+    phoneSwipeUp.addEventListener('pointerup', (event) => {
+      if (event.pointerId !== swipeStart?.id) return;
+      const up = swipeStart.y - event.clientY;
+      const across = Math.abs(event.clientX - swipeStart.x);
+      swipeStart = null;
+      ignorePointerClick = Math.abs(up) > 8 || across > 8;
+      if (up >= 35 && up > across) triggerFaceIDUnlock();
+    });
+
+    const cancelSwipe = (event) => {
+      if (event.pointerId !== swipeStart?.id) return;
+      swipeStart = null;
+      ignorePointerClick = true;
+    };
+    phoneSwipeUp.addEventListener('pointercancel', cancelSwipe);
+    phoneSwipeUp.addEventListener('lostpointercapture', cancelSwipe);
+    phoneSwipeUp.addEventListener('click', (event) => {
+      if (event.detail === 0 || !ignorePointerClick) triggerFaceIDUnlock();
     });
   }
 
@@ -608,7 +491,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!iphoneScreen || (!iphoneScreen.classList.contains('unlocked') && !iphoneScreen.classList.contains('blackout'))) return;
 
     isUnlocking = false;
-    currentDragX = 0;
     iphoneScreen.classList.add('blackout');
 
     if (dynamicIsland) {
@@ -617,13 +499,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     setTimeout(() => {
       iphoneScreen.classList.remove('unlocked');
-
-      if (sliderThumb) {
-        sliderThumb.style.transform = 'translateX(0)';
-        sliderThumb.setAttribute('aria-valuenow', '0');
-      }
-      if (sliderBgGlow) sliderBgGlow.style.width = '0';
-      if (sliderText) sliderText.style.opacity = '1';
 
       if (lockIcon) lockIcon.style.display = 'block';
       if (faceidScanner) faceidScanner.style.display = 'none';
@@ -754,7 +629,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let isLoopActive = false;
     let isMoving = false;
     const interactiveSelector =
-      'a, button, .clickable, [role="button"], [role="slider"], input, select, textarea, .contact-pill, .nav-link, .btn-contact-me, .social-icon-btn, .toolbar-btn, .scroll-top-btn, .slider-thumb, .tool-ring-card';
+      'a, button, .clickable, [role="button"], [role="slider"], input, select, textarea, .contact-pill, .nav-link, .btn-contact-me, .social-icon-btn, .toolbar-btn, .scroll-top-btn, .tool-ring-card';
 
     window.addEventListener('mousemove', (e) => {
       mouseX = e.clientX;
