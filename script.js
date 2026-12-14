@@ -510,11 +510,17 @@ document.addEventListener('DOMContentLoaded', () => {
     sliderThumb.addEventListener('pointerup', endDrag);
     sliderThumb.addEventListener('pointercancel', endDrag);
     sliderThumb.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') {
+      if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space' || e.key === 'ArrowRight') {
         e.preventDefault();
+        e.stopPropagation();
         if (iphoneScreen && !iphoneScreen.classList.contains('unlocked')) {
           completeSliderUnlock();
         }
+      }
+    });
+    sliderThumb.addEventListener('keyup', (e) => {
+      if (e.key === ' ' || e.code === 'Space') {
+        e.preventDefault();
       }
     });
   }
