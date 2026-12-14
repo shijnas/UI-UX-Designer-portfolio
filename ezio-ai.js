@@ -18,11 +18,11 @@
   const KB = {
     identity: {
       name: 'Shijnas Yunus',
-      role: ['UI/UX Designer', 'Frontend Developer', 'Game Tester'],
+      role: ['Full-Stack Web & Mobile App Developer', 'UI/UX Designer'],
       location: 'Kannur, Kerala, India',
-      tagline: 'I design intuitive digital experiences that are visually appealing, user-friendly, and built to achieve results.',
+      tagline: 'I design and build websites, web applications, and mobile apps, from the first screen to the backend.',
       availability: 'Open for freelance and full-time opportunities.',
-      summary: `I'm a passionate UI/UX Designer and Frontend Developer with hands-on experience creating clean, modern, and user-centered digital products. I combine design thinking with front-end development skills to deliver complete, production-ready digital experiences. I'm also experienced in game testing and QA.`,
+      summary: `I'm a Full-Stack Web & Mobile App Developer who also offers UI/UX design. Clients hire me when they want one person who can take a product from the first screen and user flows all the way through frontend, backend APIs, authentication, databases, and mobile builds.`,
     },
     contact: {
       email: 'yshijnas@gmail.com',
@@ -81,6 +81,22 @@
     },
     projects: [
       {
+        name: 'Render Logic — Studio & Admin Platform',
+        category: 'Lead Full-Stack Project · Web & Admin',
+        tags: ['Full-Stack', 'Node.js', 'Hono', 'PostgreSQL', 'JWT'],
+        description: 'Full-stack web platform for Render Logic Media & Technologies (renderlogic.in), featuring public service pages, inquiry portal, and an authenticated /admin/ dashboard backed by Node.js + Hono APIs, JWT auth, and PostgreSQL.',
+        image: 'assets/renderlogic/renderlogic-preview.png',
+        link: '#renderlogic',
+      },
+      {
+        name: 'REPWake — Earn Your Silence',
+        category: 'Mobile Case Study · Android & UI/UX',
+        tags: ['Android', 'Kotlin', 'Jetpack Compose', 'MediaPipe AI'],
+        description: 'Native Android wake-up alarm where Shijnas handled UI/UX design and Kotlin/Jetpack Compose development: slide to start, camera squat detection via on-device MediaPipe, and 5 seconds of silence per detected squat.',
+        image: 'assets/repwake/repwake-bg.jpg',
+        link: '#repwake',
+      },
+      {
         name: 'കയിക്ക് Food Delivery App',
         category: 'Mobile App',
         tags: ['UI/UX', 'Mobile', 'Figma'],
@@ -127,14 +143,12 @@
       { name: 'Frontend Development', issuer: 'Self-taught / Project-based learning', year: '2023' },
     ],
     services: [
-      'UI Design — Modern and clean user interfaces',
-      'UX Research — User research and competitive analysis',
-      'Mobile App Design — Android & iOS app designs',
-      'Web Design — Responsive and modern website design',
-      'Dashboard Design — SaaS dashboards and admin panels',
-      'Prototyping — Interactive prototypes and animations',
-      'Web Development — HTML5, CSS3, and JS development',
-      'Web Application Development — Complex web app builds',
+      'Full-Stack Web Development — Websites, web apps, REST APIs, authentication, databases, and admin dashboards',
+      'Mobile App Development — Native Android apps in Kotlin & Jetpack Compose',
+      'UI/UX Design — User flows, wireframes, design systems, and interactive Figma prototypes',
+      'SaaS & Admin Dashboards — Role-protected internal tools and live data portals',
+      'Responsive Websites — Fast, accessible marketing sites across desktop, tablet, and mobile',
+      'QA & Release Testing — End-to-end testing across devices, APIs, and edge cases',
     ],
   };
 
@@ -151,7 +165,7 @@
       id: 'who',
       patterns: [/\b(who are you|who is shijnas|tell me about (yourself|him|shijnas)|about me|introduce yourself|your story|his story)\b/i],
       respond: () =>
-        `I'm **Ezio**, representing **Shijnas Yunus** — a passionate UI/UX Designer, Frontend Developer, and Game Tester based in **Kannur, Kerala, India**. 🇮🇳\n\n${KB.identity.summary}\n\nHe's completed **20+ projects** across mobile apps, dashboards, and web platforms — always aiming for clean, user-centered design.`,
+        `I'm **Ezio**, representing **Shijnas Yunus** — a **Full-Stack Web & Mobile App Developer** who also offers **UI/UX Design**, based in **Kannur, Kerala, India**. 🇮🇳\n\n${KB.identity.summary}`,
     },
     {
       id: 'experience',
@@ -166,6 +180,18 @@
         });
         return res.trim();
       },
+    },
+    {
+      id: 'renderlogic',
+      patterns: [/\b(render\s*logic|renderlogic)\b/i],
+      respond: () =>
+        `**Render Logic** ([renderlogic.in](https://www.renderlogic.in/)) is Shijnas' lead full-stack project — a studio & operations platform built with collaborators Achu Vijayan, Darshan, and Amar.\n\n• **Role & Frontend:** Co-Founder & Product Design Lead — designed the UI/UX system, public pages, and the /admin/ dashboard.\n• **Verified Backend:** Node.js + Hono APIs, JWT Bearer authentication, RBAC, PostgreSQL (Neon/Supabase), and S3-compatible presigned media uploads.\n\n[View Render Logic Case Study →](#renderlogic)`,
+    },
+    {
+      id: 'repwake',
+      patterns: [/\b(repwake|rep\s*wake|squat|snooze|alarm)\b/i],
+      respond: () =>
+        `**REPWake — Earn Your Silence** is Shijnas' verified native Android wake-up alarm (v1.0, com.repwake).\n\n• **How it works:** Engineered in **Kotlin & Jetpack Compose** with **on-device MediaPipe Pose Landmarker** (33 skeletal landmarks at ~20 FPS in volatile RAM), CameraX, and Room SQLite — zero network permissions.\n• **Silence mechanic:** Each verified squat earns **5 seconds of silence** via a monotonic accumulator anchored to SystemClock.elapsedRealtime().\n\n[View REPWake Case Study →](#repwake)`,
     },
     {
       id: 'projects',
@@ -296,7 +322,12 @@
     return text
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.+?)\*/g, '<em>$1</em>')
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
+        const isExternal = /^https?:\/\//i.test(url);
+        return isExternal
+          ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`
+          : `<a href="${url}">${label}</a>`;
+      })
       .replace(/\n\n/g, '</p><p>')
       .replace(/\n/g, '<br>')
       .replace(/^(.+)$/, '<p>$1</p>');

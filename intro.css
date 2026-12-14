@@ -610,10 +610,12 @@ body.intro-active .header {
   left: 50%;
   transform: translate(-50%, -50%);
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 5.5rem;
+  font-size: clamp(1.65rem, 4.4vw, 4rem);
   font-weight: 800;
+  line-height: 1.15;
   text-align: center;
-  white-space: nowrap;
+  width: min(92vw, 1100px);
+  white-space: normal;
   z-index: 10;
   pointer-events: none;
   will-change: opacity, transform;
@@ -662,7 +664,8 @@ body.intro-active .header {
 
 @media (max-width: 768px) {
   .cin-intro-title {
-    font-size: 2.8rem;
+    font-size: clamp(1.35rem, 6vw, 2.2rem);
+    width: 92vw;
   }
 }
 

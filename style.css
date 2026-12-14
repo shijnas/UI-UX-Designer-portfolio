@@ -3574,4 +3574,764 @@ body.light-theme .phone-screen-iframe {
   }
 }
 
+/* ==========================================================================
+   Keyboard Focus & Hero Secondary CTA
+   ========================================================================== */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 3px;
+}
 
+.hero-buttons {
+  flex-wrap: wrap;
+}
+
+.btn-repwake-hero {
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.btn-repwake-hero:hover {
+  border-color: var(--color-green);
+  box-shadow: 0 8px 24px rgba(34, 197, 94, 0.18);
+}
+
+/* ==========================================================================
+   Main Featured Project: REPWake (Ported from Valocrypt Showcase)
+   ========================================================================== */
+.vc-repwake-card {
+  --vc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  margin-bottom: 2.25rem;
+  border-radius: 16px;
+  background: #090A0D;
+  border: 1px solid #1A1D24;
+  overflow: hidden;
+  transition: transform 350ms var(--vc-ease), border-color 350ms var(--vc-ease), background-color 350ms var(--vc-ease), box-shadow 350ms var(--vc-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vc-repwake-card:hover {
+    transform: translateY(-2.5px);
+    border-color: rgba(77, 124, 255, 0.42);
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+  }
+  .vc-repwake-card:hover .vc-repwake-media-inner {
+    transform: scale(1.03);
+  }
+}
+
+.vc-repwake-media {
+  grid-column: span 6 / span 6;
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  overflow: hidden;
+  background: #06070A;
+}
+
+.vc-repwake-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.vc-repwake-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, #090A0D 0%, rgba(9, 10, 13, 0.35) 55%, rgba(9, 10, 13, 0.82) 100%);
+}
+
+.vc-repwake-media-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+  transition: transform 450ms var(--vc-ease);
+}
+
+.vc-repwake-phone-frame {
+  width: 190px;
+  flex-shrink: 0;
+  aspect-ratio: 9 / 19.5;
+  border-radius: 24px;
+  padding: 6px;
+  background: #0C0F16;
+  border: 1px solid #242C3D;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+}
+
+.vc-repwake-phone-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+}
+
+.vc-repwake-brand-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 230px;
+  gap: 0.45rem;
+}
+
+.vc-repwake-icon {
+  width: 88px;
+  height: 88px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0A0D12;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+  margin-bottom: 0.35rem;
+  object-fit: cover;
+}
+
+.vc-repwake-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #4D7CFF;
+  text-transform: uppercase;
+}
+
+.vc-repwake-sub {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.25;
+}
+
+.vc-repwake-pkg {
+  font-size: 0.78rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #9BA3B5;
+  margin-bottom: 0.25rem;
+}
+
+.vc-repwake-shield-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  background: rgba(12, 16, 24, 0.9);
+  border: 1px solid #1E2638;
+  color: #9BB4E8;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.vc-repwake-details {
+  grid-column: span 6 / span 6;
+  padding: 2.25rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
+}
+
+.vc-repwake-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.vc-repwake-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #4D7CFF;
+  text-transform: uppercase;
+}
+
+.vc-repwake-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: rgba(16, 185, 129, 0.12);
+  color: #34D399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.vc-repwake-title {
+  font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin-bottom: 0.75rem;
+}
+
+.vc-repwake-summary {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #9BA3B5;
+  margin-bottom: 1.25rem;
+}
+
+.vc-repwake-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #141720;
+  margin-bottom: 1.25rem;
+}
+
+.vc-repwake-info-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+  margin-bottom: 0.35rem;
+}
+
+.vc-repwake-info-text {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #8A8F9E;
+  margin: 0;
+}
+
+.vc-repwake-spec-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: #07080B;
+  border: 1px solid #151822;
+  margin-bottom: 1.15rem;
+}
+
+.vc-repwake-spec-label {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8A8F9E;
+  margin-bottom: 0.2rem;
+}
+
+.vc-repwake-spec-value {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #F5F5F5;
+}
+
+.vc-repwake-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.vc-repwake-tags span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.28rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid #1A1D24;
+  color: #9BA3B5;
+}
+
+.vc-repwake-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid #14161E;
+}
+
+.vc-btn-primary,
+.vc-btn-secondary,
+.vc-btn-link,
+.vc-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 250ms var(--vc-ease), box-shadow 250ms var(--vc-ease), background-color 250ms var(--vc-ease), border-color 250ms var(--vc-ease), color 250ms var(--vc-ease);
+}
+
+.vc-btn-primary {
+  padding: 0.68rem 1.15rem;
+  background: #4D7CFF;
+  color: #FFFFFF;
+  border: 1px solid #4D7CFF;
+}
+
+.vc-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(77, 124, 255, 0.35);
+}
+
+.vc-btn-secondary {
+  padding: 0.68rem 1.15rem;
+  background: rgba(255, 255, 255, 0.05);
+  color: #E2E8F0;
+  border: 1px solid #242936;
+}
+
+.vc-btn-secondary:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.vc-btn-link {
+  padding: 0.68rem 0.85rem;
+  background: transparent;
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  margin-left: auto;
+}
+
+.vc-btn-link:hover {
+  color: #4D7CFF;
+}
+
+.vc-btn-link:hover .vc-arrow-right {
+  transform: translateX(3.5px);
+}
+
+.vc-arrow-right {
+  transition: transform 250ms var(--vc-ease);
+}
+
+/* Light Theme Overrides for Valocrypt REPWake Card */
+body.light-theme .vc-repwake-card {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+  box-shadow: var(--shadow-md);
+}
+
+body.light-theme .vc-repwake-media {
+  background: #F1F5F9;
+}
+
+body.light-theme .vc-repwake-overlay {
+  background: linear-gradient(0deg, #F8FAFC 0%, rgba(248, 250, 252, 0.25) 50%, rgba(248, 250, 252, 0.78) 100%);
+}
+
+body.light-theme .vc-repwake-sub,
+body.light-theme .vc-repwake-title,
+body.light-theme .vc-repwake-info-label,
+body.light-theme .vc-repwake-spec-value,
+body.light-theme .vc-btn-link {
+  color: #0F172A;
+}
+
+body.light-theme .vc-repwake-pkg,
+body.light-theme .vc-repwake-summary,
+body.light-theme .vc-repwake-info-text,
+body.light-theme .vc-repwake-spec-label {
+  color: #475569;
+}
+
+body.light-theme .vc-repwake-info-grid,
+body.light-theme .vc-repwake-actions {
+  border-color: #E2E8F0;
+}
+
+body.light-theme .vc-repwake-spec-strip {
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+}
+
+body.light-theme .vc-repwake-tags span {
+  background: #F1F5F9;
+  border-color: #CBD5E1;
+  color: #334155;
+}
+
+body.light-theme .vc-repwake-verified-badge {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+/* ==========================================================================
+   Valocrypt REPWake Case Study Modal
+   ========================================================================== */
+.vc-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.vc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: vcFadeIn 200ms ease-out;
+}
+
+@keyframes vcFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.vc-modal-panel {
+  --vc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  width: 100%;
+  max-width: 42rem;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 14px;
+  background: #090A0D;
+  border: 1px solid #1A1D24;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+  padding: 1.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.vc-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #14161E;
+}
+
+.vc-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.vc-modal-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.vc-modal-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8A8F9E;
+  margin-bottom: 0.25rem;
+}
+
+.vc-kicker-slash {
+  color: #4D7CFF;
+}
+
+.vc-modal-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.vc-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #1E2430;
+  color: #9BA3B5;
+  flex-shrink: 0;
+}
+
+.vc-icon-btn:hover {
+  transform: translateY(-2px);
+  color: #FFFFFF;
+  border-color: #4D7CFF;
+}
+
+.vc-modal-banner {
+  border-radius: 12px;
+  background: #06070A;
+  border: 1px solid #14161E;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.vc-modal-screen,
+.vc-modal-artwork {
+  max-height: 260px;
+  border-radius: 10px;
+  display: block;
+}
+
+.vc-modal-screen {
+  object-fit: contain;
+  border: 1px solid #222A3A;
+}
+
+.vc-modal-artwork {
+  object-fit: cover;
+  max-width: 58%;
+  border: 1px solid #1E2432;
+}
+
+.vc-modal-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.vc-modal-sections h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 0.3rem;
+}
+
+.vc-outcome-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.vc-modal-sections p {
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #9BA3B5;
+  margin: 0;
+}
+
+.vc-modal-tech-box {
+  border-radius: 10px;
+  background: #06070A;
+  border: 1px solid #141720;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+}
+
+.vc-modal-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.vc-modal-tech-grid span,
+.vc-modal-tech-note span,
+.vc-modal-checksum span {
+  display: block;
+  color: #8A8F9E;
+  margin-bottom: 0.15rem;
+}
+
+.vc-modal-tech-grid strong {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.vc-verified-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #34D399 !important;
+}
+
+.vc-modal-tech-note p {
+  color: #CBD5E1;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.vc-modal-checksum code {
+  color: #9BB4E8;
+  word-break: break-all;
+  font-size: 0.68rem;
+}
+
+.vc-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #14161E;
+}
+
+body.light-theme .vc-modal-panel {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+}
+
+body.light-theme .vc-modal-header,
+body.light-theme .vc-modal-footer {
+  border-color: #E2E8F0;
+}
+
+body.light-theme .vc-modal-title,
+body.light-theme .vc-modal-sections h4,
+body.light-theme .vc-modal-tech-grid strong {
+  color: #0F172A;
+}
+
+body.light-theme .vc-modal-sections p,
+body.light-theme .vc-modal-tech-note p {
+  color: #475569;
+}
+
+body.light-theme .vc-modal-banner,
+body.light-theme .vc-modal-tech-box {
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+}
+
+body.light-theme .vc-modal-checksum code {
+  color: #1D4ED8;
+}
+
+body.light-theme .vc-btn-secondary,
+body.light-theme .vc-icon-btn {
+  background: #F1F5F9;
+  border-color: #CBD5E1;
+  color: #0F172A;
+}
+
+@media (max-width: 1024px) {
+  .vc-repwake-media,
+  .vc-repwake-details {
+    grid-column: span 12 / span 12;
+  }
+
+  .vc-repwake-media {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 768px) {
+  .vc-repwake-media {
+    min-height: 320px;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .vc-repwake-media-inner {
+    flex-direction: column;
+    gap: 1.25rem;
+    text-align: center;
+  }
+
+  .vc-repwake-brand-stack {
+    align-items: center;
+  }
+
+  .vc-repwake-phone-frame {
+    width: 165px;
+  }
+
+  .vc-repwake-details {
+    padding: 1.5rem;
+  }
+
+  .vc-repwake-info-grid,
+  .vc-repwake-spec-strip,
+  .vc-modal-tech-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vc-repwake-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vc-btn-link {
+    margin-left: 0;
+    justify-content: center;
+  }
+
+  .vc-modal-panel {
+    padding: 1.25rem;
+  }
+
+  .vc-modal-banner {
+    flex-direction: column;
+  }
+
+  .vc-modal-artwork {
+    max-width: 100%;
+  }
+}
+
+body.repwake-modal-open .projects-grid iframe {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Render Logic Lead Card & Hero Subtitle Responsive Fit
+   ========================================================================== */
+.hero-subtitle {
+  font-size: clamp(1.1rem, 3.2vw, 1.5rem);
+  line-height: 1.3;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+.vc-renderlogic-screen-frame {
+  width: 240px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  padding: 6px;
+  background: #0C0F16;
+  border: 1px solid #242C3D;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+
+.vc-renderlogic-screen-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .vc-renderlogic-screen-frame {
+    width: 100%;
+    max-width: 280px;
+  }
+}

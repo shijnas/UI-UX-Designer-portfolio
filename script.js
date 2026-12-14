@@ -881,10 +881,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const typedRole = document.getElementById('typedRole');
     if (typedRole) {
       const roles = [
+        'Full-Stack Web & Mobile App Developer',
         'UI/UX Designer',
-        'Web Developer',
-        'WebApplication Developer',
-        'Game Tester'
+        'Android App Developer'
       ];
       let roleIndex = 0;
       let charIndex = roles[roleIndex].length;
@@ -1146,3 +1145,108 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 });
+
+// ============================================================================
+// Featured Case Study Modals (Render Logic & REPWake)
+// ============================================================================
+(() => {
+  if (window.self !== window.top) return;
+
+  function bindModal({ modalId, openBtnId, closeIconId, closeBtnId, hashKey }) {
+    const modal = document.getElementById(modalId);
+    const openBtn = document.getElementById(openBtnId);
+    const closeIcon = document.getElementById(closeIconId);
+    const closeBtn = document.getElementById(closeBtnId);
+    let lastFocus = null;
+    if (!modal) return null;
+
+    const open = () => {
+      lastFocus = document.activeElement;
+      document.body.classList.add('repwake-modal-open');
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (closeIcon) closeIcon.focus();
+    };
+
+    const close = () => {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      document.body.classList.remove('repwake-modal-open');
+      document.body.style.overflow = '';
+      if (hashKey && window.location.hash === hashKey) {
+        history.replaceState(null, '', '#projects');
+      }
+      if (lastFocus && typeof lastFocus.focus === 'function') {
+        lastFocus.focus();
+      }
+    };
+
+    if (openBtn) openBtn.addEventListener('click', open);
+    if (closeIcon) closeIcon.addEventListener('click', close);
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.hidden) close();
+    });
+
+    return { open, close };
+  }
+
+  function initCaseStudyModals() {
+    const repwake = bindModal({
+      modalId: 'repwakeModal',
+      openBtnId: 'openRepwakeModalBtn',
+      closeIconId: 'closeRepwakeModalIcon',
+      closeBtnId: 'closeRepwakeModalBtn',
+      hashKey: '#repwake',
+    });
+
+    const renderLogic = bindModal({
+      modalId: 'renderLogicModal',
+      openBtnId: 'openRenderLogicModalBtn',
+      closeIconId: 'closeRenderLogicModalIcon',
+      closeBtnId: 'closeRenderLogicModalBtn',
+      hashKey: '#renderlogic',
+    });
+
+    if (repwake) {
+      window.openRepwakeModal = repwake.open;
+      window.closeRepwakeModal = repwake.close;
+    }
+    if (renderLogic) {
+      window.openRenderLogicModal = renderLogic.open;
+      window.closeRenderLogicModal = renderLogic.close;
+    }
+
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href="#repwake"], a[href="#renderlogic"]');
+      if (!link) return;
+      e.preventDefault();
+      const ezioWin = document.getElementById('ezioChatWindow');
+      const ezioTrig = document.getElementById('ezioChatTrigger');
+      if (ezioWin) ezioWin.classList.remove('visible');
+      if (ezioTrig) ezioTrig.classList.remove('open');
+      const projectsEl = document.getElementById('projects');
+      if (projectsEl) projectsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (link.getAttribute('href') === '#renderlogic' && renderLogic) {
+        renderLogic.open();
+      } else if (repwake) {
+        repwake.open();
+      }
+    });
+
+    if (window.location.hash === '#repwake' && repwake) {
+      repwake.open();
+    } else if (window.location.hash === '#renderlogic' && renderLogic) {
+      renderLogic.open();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCaseStudyModals);
+  } else {
+    initCaseStudyModals();
+  }
+})();
