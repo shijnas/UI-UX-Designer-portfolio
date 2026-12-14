@@ -418,18 +418,20 @@
       document.body.classList.remove('intro-active');
       document.body.style.overflow = '';
       document.querySelectorAll('.scroll-reveal').forEach(el => el.classList.add('active'));
-      requestAnimationFrame(() => {
-        hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
-        setTimeout(() => {
-          hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
-        }, 400);
-      });
-      window.addEventListener('load', () => {
-        hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
-        setTimeout(() => {
-          hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
-        }, 250);
-      }, { once: true });
+      const alignHash = () => hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
+      requestAnimationFrame(alignHash);
+      window.addEventListener('load', alignHash, { once: true });
+      if (window.ResizeObserver) {
+        let userScrolled = false;
+        const stopAlign = () => { userScrolled = true; };
+        window.addEventListener('wheel', stopAlign, { once: true, passive: true });
+        window.addEventListener('touchstart', stopAlign, { once: true, passive: true });
+        const ro = new ResizeObserver(() => {
+          if (!userScrolled) alignHash();
+        });
+        ro.observe(document.body);
+        setTimeout(() => ro.disconnect(), 2600);
+      }
       return;
     }
 
