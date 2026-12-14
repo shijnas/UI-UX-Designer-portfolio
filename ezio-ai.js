@@ -81,14 +81,6 @@
     },
     projects: [
       {
-        name: 'Render Logic — Studio & Admin Platform',
-        category: 'Lead Full-Stack Project · Web & Admin',
-        tags: ['Full-Stack', 'Node.js', 'Hono', 'PostgreSQL', 'JWT'],
-        description: 'Full-stack web platform for Render Logic Media & Technologies (renderlogic.in), featuring public service pages, inquiry portal, and an authenticated /admin/ dashboard backed by Node.js + Hono APIs, JWT auth, and PostgreSQL.',
-        image: 'assets/renderlogic/renderlogic-preview.png',
-        link: '#renderlogic',
-      },
-      {
         name: 'REPWake — Earn Your Silence',
         category: 'Mobile Case Study · Android & UI/UX',
         tags: ['Android', 'Kotlin', 'Jetpack Compose', 'MediaPipe AI'],
@@ -180,12 +172,6 @@
         });
         return res.trim();
       },
-    },
-    {
-      id: 'renderlogic',
-      patterns: [/\b(render\s*logic|renderlogic)\b/i],
-      respond: () =>
-        `**Render Logic** ([renderlogic.in](https://www.renderlogic.in/)) is Shijnas' lead full-stack project — a studio & operations platform built with collaborators Achu Vijayan, Darshan, and Amar.\n\n• **Role & Frontend:** Co-Founder & Product Design Lead — designed the UI/UX system, public pages, and the /admin/ dashboard.\n• **Verified Backend:** Node.js + Hono APIs, JWT Bearer authentication, RBAC, PostgreSQL (Neon/Supabase), and S3-compatible presigned media uploads.\n\n[View Render Logic Case Study →](#renderlogic)`,
     },
     {
       id: 'repwake',

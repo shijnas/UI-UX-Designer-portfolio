@@ -4301,37 +4301,11 @@ body.repwake-modal-open .projects-grid iframe {
 }
 
 /* ==========================================================================
-   Render Logic Lead Card & Hero Subtitle Responsive Fit
+   Hero Subtitle Responsive Fit
    ========================================================================== */
 .hero-subtitle {
   font-size: clamp(1.1rem, 3.2vw, 1.5rem);
   line-height: 1.3;
   max-width: 100%;
   word-break: break-word;
-}
-
-.vc-renderlogic-screen-frame {
-  width: 240px;
-  flex-shrink: 0;
-  border-radius: 14px;
-  padding: 6px;
-  background: #0C0F16;
-  border: 1px solid #242C3D;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
-  overflow: hidden;
-}
-
-.vc-renderlogic-screen-frame img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 10px;
-  object-fit: cover;
-}
-
-@media (max-width: 768px) {
-  .vc-renderlogic-screen-frame {
-    width: 100%;
-    max-width: 280px;
-  }
 }

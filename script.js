@@ -1147,18 +1147,18 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ============================================================================
-// Featured Case Study Modals (Render Logic & REPWake)
+// REPWake Case Study Modal (Valocrypt Showcase)
 // ============================================================================
 (() => {
   if (window.self !== window.top) return;
 
-  function bindModal({ modalId, openBtnId, closeIconId, closeBtnId, hashKey }) {
-    const modal = document.getElementById(modalId);
-    const openBtn = document.getElementById(openBtnId);
-    const closeIcon = document.getElementById(closeIconId);
-    const closeBtn = document.getElementById(closeBtnId);
+  function initRepwakeModal() {
+    const modal = document.getElementById('repwakeModal');
+    const openBtn = document.getElementById('openRepwakeModalBtn');
+    const closeIcon = document.getElementById('closeRepwakeModalIcon');
+    const closeBtn = document.getElementById('closeRepwakeModalBtn');
     let lastFocus = null;
-    if (!modal) return null;
+    if (!modal) return;
 
     const open = () => {
       lastFocus = document.activeElement;
@@ -1173,7 +1173,7 @@ document.addEventListener('DOMContentLoaded', () => {
       modal.hidden = true;
       document.body.classList.remove('repwake-modal-open');
       document.body.style.overflow = '';
-      if (hashKey && window.location.hash === hashKey) {
+      if (window.location.hash === '#repwake') {
         history.replaceState(null, '', '#projects');
       }
       if (lastFocus && typeof lastFocus.focus === 'function') {
@@ -1191,37 +1191,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.key === 'Escape' && !modal.hidden) close();
     });
 
-    return { open, close };
-  }
-
-  function initCaseStudyModals() {
-    const repwake = bindModal({
-      modalId: 'repwakeModal',
-      openBtnId: 'openRepwakeModalBtn',
-      closeIconId: 'closeRepwakeModalIcon',
-      closeBtnId: 'closeRepwakeModalBtn',
-      hashKey: '#repwake',
-    });
-
-    const renderLogic = bindModal({
-      modalId: 'renderLogicModal',
-      openBtnId: 'openRenderLogicModalBtn',
-      closeIconId: 'closeRenderLogicModalIcon',
-      closeBtnId: 'closeRenderLogicModalBtn',
-      hashKey: '#renderlogic',
-    });
-
-    if (repwake) {
-      window.openRepwakeModal = repwake.open;
-      window.closeRepwakeModal = repwake.close;
-    }
-    if (renderLogic) {
-      window.openRenderLogicModal = renderLogic.open;
-      window.closeRenderLogicModal = renderLogic.close;
-    }
+    window.openRepwakeModal = open;
+    window.closeRepwakeModal = close;
 
     document.addEventListener('click', (e) => {
-      const link = e.target.closest('a[href="#repwake"], a[href="#renderlogic"]');
+      const link = e.target.closest('a[href="#repwake"]');
       if (!link) return;
       e.preventDefault();
       const ezioWin = document.getElementById('ezioChatWindow');
@@ -1230,23 +1204,17 @@ document.addEventListener('DOMContentLoaded', () => {
       if (ezioTrig) ezioTrig.classList.remove('open');
       const projectsEl = document.getElementById('projects');
       if (projectsEl) projectsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if (link.getAttribute('href') === '#renderlogic' && renderLogic) {
-        renderLogic.open();
-      } else if (repwake) {
-        repwake.open();
-      }
+      open();
     });
 
-    if (window.location.hash === '#repwake' && repwake) {
-      repwake.open();
-    } else if (window.location.hash === '#renderlogic' && renderLogic) {
-      renderLogic.open();
+    if (window.location.hash === '#repwake') {
+      open();
     }
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCaseStudyModals);
+    document.addEventListener('DOMContentLoaded', initRepwakeModal);
   } else {
-    initCaseStudyModals();
+    initRepwakeModal();
   }
 })();
