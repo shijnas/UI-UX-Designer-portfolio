@@ -409,120 +409,56 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- 6c. Swipe up from the home indicator ---
+  // --- 6c. Swipe up anywhere on the locked phone, or tap its home indicator ---
   let swipeStart = null;
   let ignorePointerClick = false;
   let isUnlocking = false;
+  const lockscreen = document.getElementById('iphoneLockScreen');
+  const lockscreenOverlay = lockscreen?.querySelector('.lockscreen-overlay');
 
-  const lockscreenFooter = document.querySelector('.lockscreen-footer');
-  const lockscreenOverlay = document.querySelector('.lockscreen-overlay');
-  if (phoneSwipeUp) {
-    const swipeSurface = lockscreenFooter || phoneSwipeUp;
-
-    const resetSwipeVisual = () => {
-      if (lockscreenOverlay) {
-        lockscreenOverlay.style.transition = 'transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1)';
-        lockscreenOverlay.style.transform = 'translateY(0)';
-      }
-    };
-
-    // Keep flashlight and camera shortcuts independently usable inside .lockscreen-footer
-    document.querySelectorAll('.btn-flashlight, .btn-camera').forEach((btn) => {
-      btn.addEventListener('pointerdown', (e) => e.stopPropagation());
-    });
-
-    const onSwipeMove = (event) => {
-      if (!swipeStart || event.pointerId !== swipeStart.id) return;
-      const dy = swipeStart.y - event.clientY;
-      if (lockscreenOverlay && dy > 0) {
-        lockscreenOverlay.style.transition = 'none';
-        lockscreenOverlay.style.transform = `translateY(-${Math.min(28, dy * 0.28).toFixed(1)}px)`;
-      }
-    };
-
-    const cleanupSwipe = () => {
-      window.removeEventListener('pointermove', onSwipeMove);
-      window.removeEventListener('pointerup', onSwipeEnd);
-      window.removeEventListener('pointercancel', cancelSwipe);
-      if (swipeStart && swipeSurface.releasePointerCapture) {
-        try { swipeSurface.releasePointerCapture(swipeStart.id); } catch {}
-      }
-      swipeStart = null;
-    };
-
-    const onSwipeEnd = (event) => {
-      if (!swipeStart || event.pointerId !== swipeStart.id) return;
-      const up = swipeStart.y - event.clientY;
-      const across = Math.abs(event.clientX - swipeStart.x);
-      const startedOnButton = phoneSwipeUp.contains(event.target) || swipeStart.onButton;
-      cleanupSwipe();
-      ignorePointerClick = Math.abs(up) > 8 || across > 8;
-
-      if (up >= 36 && up > across * 1.2) {
-        if (lockscreenOverlay) {
-          lockscreenOverlay.style.transition = 'transform 0.2s ease';
-          lockscreenOverlay.style.transform = 'translateY(-24px)';
-        }
-        triggerFaceIDUnlock();
-      } else if (startedOnButton && Math.abs(up) <= 8 && across <= 8) {
-        triggerFaceIDUnlock();
-      } else {
-        resetSwipeVisual();
-      }
-    };
-
+  if (phoneSwipeUp && lockscreen) {
     const cancelSwipe = (event) => {
-      if (!swipeStart || event.pointerId !== swipeStart.id) return;
-      cleanupSwipe();
+      if (event.pointerId !== swipeStart?.id) return;
+      swipeStart = null;
       ignorePointerClick = true;
-      resetSwipeVisual();
     };
 
-    swipeSurface.addEventListener('pointerdown', (event) => {
-      if (!event.isPrimary || (event.button !== undefined && event.button !== 0) || isUnlocking) return;
-      if (iphoneScreen && iphoneScreen.classList.contains('unlocked')) return;
-      if (event.target.closest('.btn-flashlight, .btn-camera')) return;
+    lockscreen.addEventListener('pointerdown', (event) => {
+      if (!event.isPrimary || event.button !== 0 || isUnlocking ||
+          iphoneScreen?.classList.contains('blackout') ||
+          iphoneScreen?.classList.contains('unlocked') ||
+          event.target.closest('.btn-flashlight, .btn-camera')) return;
 
-      swipeStart = {
-        id: event.pointerId,
-        x: event.clientX,
-        y: event.clientY,
-        onButton: phoneSwipeUp.contains(event.target),
-      };
+      swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
       ignorePointerClick = false;
       isHovered = false;
       targetRotateX = 0;
       targetRotateY = 0;
-      currentRotateX = 0;
-      currentRotateY = 0;
-      if (iphone3DWrapper) iphone3DWrapper.style.transform = '';
-      iphoneContainer?.classList.remove('float-idle');
-
-      if (swipeSurface.setPointerCapture) {
-        try { swipeSurface.setPointerCapture(event.pointerId); } catch {}
-      }
-      window.addEventListener('pointermove', onSwipeMove);
-      window.addEventListener('pointerup', onSwipeEnd);
-      window.addEventListener('pointercancel', cancelSwipe);
+      const captureTarget = phoneSwipeUp.contains(event.target) ? phoneSwipeUp : lockscreen;
+      try { captureTarget.setPointerCapture(event.pointerId); } catch {}
     });
 
-    swipeSurface.addEventListener('lostpointercapture', cancelSwipe);
+    window.addEventListener('pointerup', (event) => {
+      if (event.pointerId !== swipeStart?.id) return;
+      const up = swipeStart.y - event.clientY;
+      const across = Math.abs(event.clientX - swipeStart.x);
+      swipeStart = null;
+      ignorePointerClick = Math.abs(up) > 8 || across > 8;
+      if (up >= 30 && up > across) triggerFaceIDUnlock();
+    }, true);
 
-    phoneSwipeUp.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ' || event.code === 'Space' || event.key === 'ArrowUp') {
-        event.preventDefault();
-        event.stopPropagation();
-        triggerFaceIDUnlock();
-      }
-    });
+    window.addEventListener('pointercancel', cancelSwipe, true);
+    lockscreen.addEventListener('lostpointercapture', cancelSwipe);
+
     phoneSwipeUp.addEventListener('click', (event) => {
-      if (event.detail === 0) triggerFaceIDUnlock();
+      if (event.detail === 0 || !ignorePointerClick) triggerFaceIDUnlock();
+      ignorePointerClick = false;
     });
   }
 
   // --- 6d. Face ID & Screen Unlock Transition ---
   function triggerFaceIDUnlock() {
-    if (isUnlocking || (iphoneScreen && iphoneScreen.classList.contains('unlocked'))) return;
+    if (!iphoneScreen || isUnlocking || iphoneScreen.classList.contains('unlocked') || iphoneScreen.classList.contains('blackout')) return;
     isUnlocking = true;
     if (lockIcon) lockIcon.style.display = 'none';
     if (faceidScanner) faceidScanner.style.display = 'flex';
@@ -564,6 +500,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!iphoneScreen || (!iphoneScreen.classList.contains('unlocked') && !iphoneScreen.classList.contains('blackout'))) return;
 
     isUnlocking = false;
+    swipeStart = null;
+    ignorePointerClick = false;
     iphoneScreen.classList.add('blackout');
 
     if (dynamicIsland) {
