@@ -429,7 +429,7 @@ document.addEventListener('DOMContentLoaded', () => {
           iphoneScreen?.classList.contains('unlocked') ||
           event.target.closest('.btn-flashlight, .btn-camera')) return;
 
-      swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY, onIndicator: phoneSwipeUp.contains(event.target) };
       ignorePointerClick = false;
       isHovered = false;
       targetRotateX = 0;
@@ -442,9 +442,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (event.pointerId !== swipeStart?.id) return;
       const up = swipeStart.y - event.clientY;
       const across = Math.abs(event.clientX - swipeStart.x);
+      const tappedIndicator = swipeStart.onIndicator && Math.abs(up) <= 12 && across <= 12;
       swipeStart = null;
       ignorePointerClick = Math.abs(up) > 8 || across > 8;
-      if (up >= 30 && up > across) triggerFaceIDUnlock();
+      if (tappedIndicator || (up >= 30 && up > across)) triggerFaceIDUnlock();
     }, true);
 
     window.addEventListener('pointercancel', cancelSwipe, true);
