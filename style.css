@@ -4777,3 +4777,8 @@ body.light-theme .vc-signin-helper {
   align-items: flex-start;
   gap: 0.65rem;
 }
+
+html,
+body {
+  overflow-x: clip;
+}
