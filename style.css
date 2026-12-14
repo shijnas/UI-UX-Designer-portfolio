@@ -4969,3 +4969,30 @@ body.dark-theme .tool-logo-invert {
   touch-action: none;
   user-select: none;
 }
+
+/* The screen bounds are measured against the 1024 × 738 monitor artwork. */
+.banking-monitor-screen {
+  position: absolute;
+  inset: 12.47% 19.05% 37.13% 18.55%;
+  display: grid;
+  align-content: center;
+  overflow: hidden;
+  background: #0b0b0d;
+  pointer-events: none;
+}
+
+.banking-dashboard-viewport {
+  position: relative;
+  aspect-ratio: 1908 / 879;
+  overflow: hidden;
+}
+
+.banking-dashboard-viewport img {
+  position: absolute;
+  /* Hide the browser chrome and taskbar while preserving dashboard proportions. */
+  inset: -17.18% auto auto 0;
+  width: 100.63%;
+  max-width: none;
+  height: auto;
+  display: block;
+}
