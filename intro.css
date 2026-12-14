@@ -645,7 +645,7 @@ body.intro-active .header {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(248, 247, 249, 0.85);
-  animation: cinRoleFadeIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  animation: cinRoleFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
 @keyframes cinRoleFadeIn {

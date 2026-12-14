@@ -15,9 +15,9 @@
   }
 
   const CFG = {
-    lerpSpeed:         0.048,         // Decreased for silkier, smoother inertia glide
-    scrollSensitivity: 0.00028,
-    touchSensitivity:  0.00034,
+    lerpSpeed:         0.062,         // Responsive, smooth inertia glide (~20% faster)
+    scrollSensitivity: 0.00036,
+    touchSensitivity:  0.00045,
   };
 
   const S = {
@@ -273,14 +273,14 @@
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
     
-    // Delay homepage entry by 1 second
+    // Short hold before entering homepage
     setTimeout(() => {
       // Enforce top position one more time before unlocking
       window.scrollTo({ top: 0, behavior: 'instant' });
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
       finishIntro();
-    }, 1000);
+    }, 650);
   }
 
   function onResize() {
@@ -314,13 +314,13 @@
 
     const intro = $('cinematic-intro');
     if (intro) {
-      intro.style.transition = 'opacity 0.5s ease';
+      intro.style.transition = 'opacity 0.35s ease';
       intro.style.opacity    = '0';
-      setTimeout(() => intro.remove(), 550);
+      setTimeout(() => intro.remove(), 380);
     }
 
     const sb = $('intro-skip-btn');
-    if (sb) { sb.style.opacity = '0'; setTimeout(() => sb.remove(), 400); }
+    if (sb) { sb.style.opacity = '0'; setTimeout(() => sb.remove(), 300); }
 
     document.body.classList.remove('intro-active');
     document.body.style.overflow = '';
@@ -391,8 +391,7 @@
   function skipIntro() {
     progress = 0.96; targetProg = 1.0;
     scheduleLoop();
-    // Execute the top scroll and delay transition
-    setTimeout(triggerFinishIntro, 400);
+    setTimeout(triggerFinishIntro, 220);
   }
 
   function init() {
@@ -456,10 +455,10 @@
       return;
     }
 
-    // Optimize sensitivity for mobile/touch screens to make scrolling much faster and snappier
+    // Optimize sensitivity for mobile/touch screens to make scrolling faster and snappier
     if (window.innerWidth <= 768) {
-      CFG.touchSensitivity = 0.0012; // Balanced fast scroll progression on swipes (~3.5x faster)
-      CFG.lerpSpeed = 0.075;        // Silky, responsive inertia tracking
+      CFG.touchSensitivity = 0.00155;
+      CFG.lerpSpeed = 0.095;
     }
 
     document.body.classList.add('intro-active');
@@ -477,7 +476,7 @@
     const sb = $('intro-skip-btn');
     if (sb) {
       sb.addEventListener('click', skipIntro);
-      setTimeout(() => sb.classList.add('visible'), 2000);
+      sb.classList.add('visible');
     }
 
     const sh = $('cin-scroll-hint');

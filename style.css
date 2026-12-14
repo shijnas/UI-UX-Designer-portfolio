@@ -4996,3 +4996,58 @@ body.dark-theme .tool-logo-invert {
   height: auto;
   display: block;
 }
+
+/* ==========================================================================
+   Foldable, Mobile, Tablet & Laptop Responsive Polish
+   ========================================================================== */
+@media (max-width: 1280px) and (min-width: 1025px) {
+  .hero-container {
+    gap: 2.25rem;
+  }
+
+  .dashboard-widget {
+    transform: scale(0.86);
+    transform-origin: left center;
+  }
+}
+
+@media (max-width: 360px) {
+  .header-container {
+    padding: 0.45rem 0.75rem;
+  }
+
+  .logo-text {
+    font-size: 0.75rem;
+  }
+
+  .btn-contact-me {
+    padding: 0.42rem 0.72rem;
+    font-size: 0.75rem;
+  }
+
+  .hero-title {
+    font-size: 2.05rem !important;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .tools-carousel-ring {
+    width: 210px;
+  }
+
+  .vc-repwake-phone-frame {
+    width: 145px;
+  }
+
+  .vc-modal-panel {
+    padding: 1rem;
+  }
+}
