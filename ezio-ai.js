@@ -85,11 +85,19 @@
     projects: [
       {
         name: 'REPWake — Earn Your Silence',
-        category: 'Mobile Case Study · Android & UI/UX',
+        category: 'Android App · UI/UX Design & Development',
         tags: ['Android', 'Kotlin', 'Jetpack Compose', 'MediaPipe AI'],
         description: 'Native Android wake-up alarm where Shijnas handled UI/UX design and Kotlin/Jetpack Compose development: slide to start, camera squat detection via on-device MediaPipe, and 5 seconds of silence per detected squat.',
         image: 'assets/repwake/repwake-bg.jpg',
         link: '#repwake',
+      },
+      {
+        name: 'VALOCRYPT_ — Technology Studio Website',
+        category: 'Web Design · Product Experience',
+        tags: ['UI/UX Design', 'Design Systems', 'Prototyping'],
+        description: 'Technology studio website where Shijnas led UI/UX design, product experience, design systems, prototyping, and visual identity.',
+        image: 'assets/valocrypt/valocrypt-home.png',
+        link: 'https://valocrypt.vercel.app/',
       },
       {
         name: 'കയിക്ക് Food Delivery App',
@@ -105,23 +113,7 @@
         tags: ['UI/UX', 'Dashboard', 'SaaS', 'Figma'],
         description: 'A financial analytics dashboard for managing accounts, tracking transactions, and visualizing spending trends — designed with a clean dark theme.',
         image: 'assets/project-banking.jpg',
-        link: '#projects',
-      },
-      {
-        name: 'Travel Booking Website',
-        category: 'Web Design',
-        tags: ['UI/UX', 'Web', 'Figma'],
-        description: 'End-to-end UI design for a travel booking platform covering homepage, destination search, hotel listing, and booking confirmation screens.',
-        image: 'assets/project-travel.jpg',
-        link: '#projects',
-      },
-      {
-        name: 'Healthcare Dashboard',
-        category: 'Dashboard',
-        tags: ['UI/UX', 'Dashboard', 'SaaS', 'Healthcare', 'Figma'],
-        description: 'A comprehensive healthcare management system dashboard designed for doctors and clinic managers to track patient data, appointments, and medical records.',
-        image: 'assets/project-healthcare.jpg',
-        link: '#projects',
+        link: '/projects',
       },
     ],
     process: [

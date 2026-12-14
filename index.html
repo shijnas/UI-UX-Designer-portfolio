@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
   
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=1.6">
+  <link rel="stylesheet" href="style.css?v=1.7">
   <!-- Cinematic Intro -->
   <link rel="stylesheet" href="intro.css?v=1.3">
   <!-- Ezio AI Assistant -->
@@ -90,7 +90,7 @@
         <a href="#about" class="nav-link">About</a>
         <a href="#services" class="nav-link">Services</a>
         <a href="#process" class="nav-link">Process</a>
-        <a href="#testimonials" class="nav-link">Blog</a>
+        <a href="#testimonials" class="nav-link">Feedback</a>
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
 
@@ -176,7 +176,7 @@
               <span class="widget-label">Total Projects</span>
             </div>
             <div class="widget-value-row">
-              <span class="widget-val">24+</span>
+              <span class="widget-val" id="heroProjectCount">8</span>
               <div class="mini-chart">
                 <svg width="50" height="20">
                   <path d="M0,15 Q10,5 20,12 T40,5 T50,15" fill="none" stroke="#a855f7" stroke-width="2"></path>
@@ -478,21 +478,6 @@
             </div>
           </div>
 
-          <!-- Happy Clients Widget (Bottom Right) -->
-          <div class="hero-widget clients-widget float-slow">
-            <div class="widget-header">
-              <div class="widget-dot purple"></div>
-              <span class="widget-label">Happy Clients</span>
-            </div>
-            <div class="widget-value-row">
-              <span class="widget-val">100%</span>
-              <div class="mini-chart">
-                <svg width="50" height="20">
-                  <path d="M0,18 Q15,3 30,12 T50,5" fill="none" stroke="#22c55e" stroke-width="2"></path>
-                </svg>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -584,10 +569,13 @@
           </div>
 
           <div class="vc-repwake-actions">
-            <a href="https://valocrypt.vercel.app/signup?mode=signin&next=work" target="_blank" rel="noopener noreferrer" class="vc-btn-primary">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <span>Sign In to Download</span>
-            </a>
+            <div class="vc-signin-group">
+              <a href="https://valocrypt.vercel.app/signup?mode=signin&next=work" target="_blank" rel="noopener noreferrer" class="vc-btn-primary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Sign in to Valocrypt</span>
+              </a>
+              <span class="vc-signin-helper">Sign in to download the REPWake APK</span>
+            </div>
             <button type="button" id="openRepwakeModalBtn" class="vc-btn-link">
               <span>View Case Study</span>
               <svg class="vc-arrow-right" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -596,193 +584,67 @@
         </div>
       </article>
       
-      <div class="projects-grid">
-        <!-- Project 1 -->
-        <div class="project-card">
-          <div class="project-phones-wrapper">
-            <!-- Phone 1: Customer App Home -->
-            <div class="mock-phone" title="കയിക്ക് Customer App (Home)">
-              <div class="phone-speaker"></div>
-              <div class="phone-glare"></div>
-              <div class="phone-screen-container">
-                <picture class="phone-screen-screenshot">
-                  <source srcset="assets/mobile/food-screen-1.webp" type="image/webp">
-                  <img src="assets/food-screen-1.jpg" alt="Customer App Home Screenshot" class="phone-screen-img" loading="lazy" decoding="async">
-                </picture>
-                <iframe class="phone-screen-iframe" src="about:blank" data-src="https://food-delivery-opal-two.vercel.app/home" loading="lazy"></iframe>
+      <!-- Featured Project 2: Valocrypt Website -->
+      <article id="valocrypt" class="project-card vc-repwake-card vc-valocrypt-card" aria-labelledby="valocrypt-project-title">
+        <div class="vc-repwake-media vc-valocrypt-media">
+          <div aria-hidden="true" class="vc-repwake-bg" style="background-image: url('assets/valocrypt/valocrypt-home.png');"></div>
+          <div aria-hidden="true" class="vc-repwake-overlay"></div>
+          <div class="vc-repwake-media-inner vc-valocrypt-media-inner">
+            <div class="vc-valocrypt-screen-frame">
+              <img src="assets/valocrypt/valocrypt-home.png" alt="VALOCRYPT_ — Build. Secure. Scale. website screenshot" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+
+        <div class="vc-repwake-details">
+          <div>
+            <div class="vc-repwake-meta-row">
+              <span class="vc-repwake-eyebrow">TECHNOLOGY STUDIO · WEB DESIGN &amp; PRODUCT UX</span>
+              <span class="vc-repwake-verified-badge">LIVE WEBSITE</span>
+            </div>
+
+            <h4 id="valocrypt-project-title" class="vc-repwake-title">VALOCRYPT_ — Technology Studio Website</h4>
+            <p class="vc-repwake-summary">
+              Technology studio website combining product design, software engineering, cybersecurity, and cloud infrastructure. I led the UI/UX design, product experience, design systems, interactive prototyping, and visual identity across the studio showcase and lifecycle sections.
+            </p>
+
+            <div class="vc-repwake-spec-strip">
+              <div>
+                <span class="vc-repwake-spec-label">My Role</span>
+                <strong class="vc-repwake-spec-value">UI/UX &amp; Product Design</strong>
+              </div>
+              <div>
+                <span class="vc-repwake-spec-label">Deliverables</span>
+                <strong class="vc-repwake-spec-value">Design System &amp; UX</strong>
+              </div>
+              <div>
+                <span class="vc-repwake-spec-label">Status</span>
+                <strong class="vc-repwake-spec-value">Live on Vercel</strong>
               </div>
             </div>
-            <!-- Phone 2: Restaurant Dashboard -->
-            <div class="mock-phone" title="കയിക്ക് Restaurant Dashboard">
-              <div class="phone-speaker"></div>
-              <div class="phone-glare"></div>
-              <div class="phone-screen-container">
-                <picture class="phone-screen-screenshot">
-                  <source srcset="assets/mobile/food-screen-2.webp" type="image/webp">
-                  <img src="assets/food-screen-2.jpg" alt="Restaurant Dashboard Screenshot" class="phone-screen-img" loading="lazy" decoding="async">
-                </picture>
-                <iframe class="phone-screen-iframe" src="about:blank" data-src="https://food-delivery-opal-two.vercel.app/dashboard" loading="lazy"></iframe>
-              </div>
-            </div>
-            <!-- Phone 3: Driver App Portal -->
-            <div class="mock-phone" title="കയിക്ക് Driver Portal">
-              <div class="phone-speaker"></div>
-              <div class="phone-glare"></div>
-              <div class="phone-screen-container">
-                <picture class="phone-screen-screenshot">
-                  <source srcset="assets/mobile/food-screen-3.webp" type="image/webp">
-                  <img src="assets/food-screen-3.jpg" alt="Driver Portal Screenshot" class="phone-screen-img" loading="lazy" decoding="async">
-                </picture>
-                <iframe class="phone-screen-iframe" src="about:blank" data-src="https://food-delivery-opal-two.vercel.app/driver" loading="lazy"></iframe>
-              </div>
-            </div>
-          </div>
-          <div class="project-content">
-            <span class="project-category">Mobile App</span>
-            <h4 class="project-name">കയിക്ക് Food Delivery App</h4>
-            <p class="project-desc">Complete end-to-end interactive UI/UX design for കയിക്ക്, featuring an animated customer ordering app, a live restaurant dashboard, and an integrated driver dispatch flow.</p>
-            <a href="https://food-delivery-opal-two.vercel.app/" target="_blank" rel="noopener noreferrer" class="case-study-link">
-              <span>Live Demo</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
 
-        <!-- Project 2 -->
-        <div class="project-card">
-          <div class="project-image-wrapper project-mac-interactive">
-            <picture>
-              <source media="(max-width: 1024px)" srcset="assets/mobile/project-banking-m.webp" type="image/webp">
-              <img src="assets/project-banking.jpg" alt="Banking Dashboard" class="project-img" loading="lazy" decoding="async">
-            </picture>
-            <div class="mac-screen-container">
-              <picture class="phone-screen-screenshot">
-                <source srcset="assets/mobile/banking-screen.webp" type="image/webp">
-                <img src="assets/banking-screen.jpg" alt="Banking Dashboard Preview" class="phone-screen-img" loading="lazy" decoding="async">
-              </picture>
-              <iframe class="mac-screen-iframe" src="about:blank" data-src="https://banking-dashboard-8e5j.vercel.app/" loading="lazy"></iframe>
+            <div class="vc-repwake-tags">
+              <span>UI/UX Design</span>
+              <span>Design Systems</span>
+              <span>Product Experience</span>
+              <span>Prototyping</span>
+              <span>Visual Identity</span>
             </div>
           </div>
-          <div class="project-content">
-            <span class="project-category">Dashboard</span>
-            <h4 class="project-name">Banking Dashboard</h4>
-            <p class="project-desc">Dashboard design for a financial analytics platform.</p>
-            <a href="https://banking-dashboard-8e5j.vercel.app/" target="_blank" rel="noopener noreferrer" class="case-study-link">
-              <span>Live Demo</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
 
-        <!-- Project 3 -->
-        <div class="project-card">
-          <div class="project-image-wrapper project-travel-interactive">
-            <picture>
-              <source media="(max-width: 1024px)" srcset="assets/mobile/project-travel-m.webp" type="image/webp">
-              <img src="assets/project-travel.jpg" alt="Travel Booking Website" class="project-img" loading="lazy" decoding="async">
-            </picture>
-            <div class="travel-screen-container">
-              <picture class="phone-screen-screenshot">
-                <source srcset="assets/mobile/travel-screen.webp" type="image/webp">
-                <img src="assets/travel-screen.jpg" alt="Travel Booking Preview" class="phone-screen-img" loading="lazy" decoding="async">
-              </picture>
-              <iframe class="travel-screen-iframe" src="about:blank" data-src="https://wanderlust-nu-drab.vercel.app/" loading="lazy"></iframe>
-            </div>
-          </div>
-          <div class="project-content">
-            <span class="project-category">Web Design</span>
-            <h4 class="project-name">Travel Booking Website</h4>
-            <p class="project-desc">End-to-end design for a travel booking website.</p>
-            <a href="https://wanderlust-nu-drab.vercel.app/" target="_blank" rel="noopener noreferrer" class="case-study-link">
-              <span>Live Demo</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <div class="vc-repwake-actions">
+            <a href="https://valocrypt.vercel.app/" target="_blank" rel="noopener noreferrer" class="vc-btn-primary">
+              <span>Visit Valocrypt</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
             </a>
           </div>
         </div>
+      </article>
 
-        <!-- Project 4 -->
-        <div class="project-card">
-          <div class="project-image-wrapper project-health-interactive">
-            <picture>
-              <source media="(max-width: 1024px)" srcset="assets/mobile/project-healthcare-m.webp" type="image/webp">
-              <img src="assets/project-healthcare.jpg" alt="Healthcare Dashboard" class="project-img" loading="lazy" decoding="async">
-            </picture>
-            <div class="health-screen-container">
-              <picture class="phone-screen-screenshot">
-                <source srcset="assets/mobile/health-screen.webp" type="image/webp">
-                <img src="assets/health-screen.jpg" alt="Healthcare Dashboard Preview" class="phone-screen-img" loading="lazy" decoding="async">
-              </picture>
-              <iframe class="health-screen-iframe" src="about:blank" data-src="https://medilyfe-evyo.vercel.app/?skip=true" loading="lazy"></iframe>
-            </div>
-          </div>
-          <div class="project-content">
-            <span class="project-category">Dashboard</span>
-            <h4 class="project-name">Healthcare Dashboard</h4>
-            <p class="project-desc">Dashboard design for a healthcare management system.</p>
-            <a href="https://medilyfe-evyo.vercel.app/" target="_blank" rel="noopener noreferrer" class="case-study-link">
-              <span>Live Demo</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- Project 5 -->
-        <div class="project-card">
-          <div class="project-image-wrapper project-ezio-interactive">
-            <picture>
-              <source media="(max-width: 1024px)" srcset="assets/mobile/project-ezio-m.webp" type="image/webp">
-              <img src="assets/project-ezio.jpg" alt="EZIO AI Assistant" class="project-img" loading="lazy" decoding="async">
-            </picture>
-            <div class="ezio-screen-container">
-              <picture class="phone-screen-screenshot">
-                <source srcset="assets/mobile/casino-screen.webp" type="image/webp">
-                <img src="assets/casino-screen.jpg" alt="Spinluxe Casino Preview" class="phone-screen-img" loading="lazy" decoding="async">
-              </picture>
-              <iframe class="ezio-screen-iframe" src="about:blank" data-src="https://casino-ivory-eight.vercel.app/?skip=true" loading="lazy"></iframe>
-            </div>
-          </div>
-          <div class="project-content">
-            <span class="project-category">ONLINE CASINO / GAMING PLATFORM</span>
-            <h4 class="project-name">SPINLUXE Casino Experience</h4>
-            <p class="project-desc">Experience a next-generation online casino featuring premium slot games, live wallet management, provably fair gameplay, real-time jackpots, and an immersive luxury gaming environment built for speed and excitement.</p>
-            <a href="https://casino-ivory-eight.vercel.app/" target="_blank" rel="noopener noreferrer" class="case-study-link">
-              <span>Live Demo</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- Project 6 -->
-        <div class="project-card">
-          <div class="project-image-wrapper project-gametesting-interactive">
-            <picture>
-              <source media="(max-width: 1024px)" srcset="assets/mobile/project-gametesting-m.webp" type="image/webp">
-              <img src="assets/project-gametesting.jpg" alt="Game Testing Portfolio" class="project-img" loading="lazy" decoding="async">
-            </picture>
-            <!-- Animated Fans & Neon Sign Overlays -->
-            <img class="gametesting-overlay-neon" src="assets/neon-sign.png" alt="" loading="lazy" decoding="async">
-            <img class="gametesting-overlay-fan fan-front-top" src="assets/fan-front-top.png" alt="" loading="lazy" decoding="async">
-            <img class="gametesting-overlay-fan fan-front-middle" src="assets/fan-front-middle.png" alt="" loading="lazy" decoding="async">
-            <img class="gametesting-overlay-fan fan-front-bottom" src="assets/fan-front-bottom.png" alt="" loading="lazy" decoding="async">
-            <img class="gametesting-overlay-fan fan-rear" src="assets/fan-rear.png" alt="" loading="lazy" decoding="async">
-            <div class="gametesting-screen-container">
-              <picture class="phone-screen-screenshot">
-                <source srcset="assets/mobile/gametesting-screen.webp" type="image/webp">
-                <img src="assets/gametesting-screen.jpg" alt="Game Testing Preview" class="phone-screen-img" loading="lazy" decoding="async">
-              </picture>
-              <iframe class="gametesting-screen-iframe" src="about:blank" data-src="https://shijnas-yunus-portfolio1.vercel.app/" loading="lazy"></iframe>
-            </div>
-          </div>
-          <div class="project-content">
-            <span class="project-category">Game Testing / QA</span>
-            <h4 class="project-name">Game Testing & QA Portfolio</h4>
-            <p class="project-desc">A comprehensive game telemetry dashboard and bug tracking terminal for performance monitoring, EKG telemetry, and mechanics analysis.</p>
-            <a href="https://shijnas-yunus-portfolio1.vercel.app/" target="_blank" rel="noopener noreferrer" class="case-study-link">
-              <span>Live Demo</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          </div>
-        </div>
+      <div class="view-all-projects-wrap">
+        <a href="/projects" class="btn btn-primary view-all-projects-btn">
+          <span>View All Projects &rarr;</span>
+        </a>
       </div>
     </div>
   </section>
@@ -1020,6 +882,10 @@
           <p class="tools-subcopy">Swipe, click a neighboring card, or use the arrow buttons to rotate through my stack.</p>
         </div>
         <div class="tools-controls">
+          <button type="button" id="toolsToggleBtn" class="tools-nav-btn tools-toggle-btn" aria-pressed="false" aria-label="Pause carousel rotation">
+            <svg class="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            <svg class="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </button>
           <button type="button" id="toolsPrevBtn" class="tools-nav-btn" aria-label="Previous tool">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
           </button>
@@ -1158,7 +1024,7 @@
   <!-- Testimonials/Feedback Section -->
   <section id="testimonials" class="testimonials-section scroll-reveal">
     <div class="section-container">
-      <h3 class="section-title">What Clients Say</h3>
+      <h3 class="section-title">Client Feedback</h3>
       <div class="feedback-layout">
         
         <!-- Left Column: Add Review Form -->
@@ -1193,7 +1059,8 @@
               <textarea id="feedbackComment" required placeholder="Write your review here..." rows="4"></textarea>
             </div>
 
-            <button type="submit" class="submit-feedback-btn">
+            <p id="feedbackStatus" class="feedback-status" role="status" aria-live="polite" hidden></p>
+            <button type="submit" id="submitFeedbackBtn" class="submit-feedback-btn">
               <span>Submit Review</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
@@ -1411,7 +1278,7 @@
       <div class="vc-modal-footer">
         <a href="https://valocrypt.vercel.app/signup?mode=signin&next=work" target="_blank" rel="noopener noreferrer" class="vc-btn-primary">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span>Sign In to Download</span>
+          <span>Sign in to Valocrypt</span>
         </a>
         <button type="button" id="closeRepwakeModalBtn" class="vc-btn-secondary">Close Case Study</button>
       </div>
@@ -1419,10 +1286,11 @@
   </div>
 
   <!-- Main JavaScript File (defer: parse after HTML, execute after DOMContentLoaded) -->
-  <script src="script.js?v=1.6" defer></script>
+  <script src="projects-data.js?v=1.0" defer></script>
+  <script src="script.js?v=1.7" defer></script>
   <!-- Ezio AI Assistant -->
-  <script src="ezio-ai.js?v=1.6" defer></script>
+  <script src="ezio-ai.js?v=1.7" defer></script>
   <!-- Cinematic Intro Engine (loaded last so portfolio is ready) -->
-  <script src="intro.js?v=1.4"></script>
+  <script src="intro.js?v=1.7"></script>
 </body>
 </html>

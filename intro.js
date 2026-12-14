@@ -418,9 +418,22 @@
       document.body.classList.remove('intro-active');
       document.body.style.overflow = '';
       document.querySelectorAll('.scroll-reveal').forEach(el => el.classList.add('active'));
-      const alignHash = () => hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
-      requestAnimationFrame(alignHash);
-      window.addEventListener('load', alignHash, { once: true });
+      const cleanUrl = () => {
+        if (window.location.hash && window.location.hash !== '#repwake') {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      };
+      const alignHash = () => {
+        hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
+      };
+      requestAnimationFrame(() => {
+        alignHash();
+        cleanUrl();
+      });
+      window.addEventListener('load', () => {
+        alignHash();
+        cleanUrl();
+      }, { once: true });
       if (window.ResizeObserver) {
         let userScrolled = false;
         const stopAlign = () => { userScrolled = true; };
@@ -430,7 +443,10 @@
           if (!userScrolled) alignHash();
         });
         ro.observe(document.body);
-        setTimeout(() => ro.disconnect(), 2600);
+        setTimeout(() => {
+          ro.disconnect();
+          cleanUrl();
+        }, 2600);
       }
       return;
     }

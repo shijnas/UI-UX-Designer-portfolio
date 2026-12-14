@@ -4639,3 +4639,131 @@ body.light-theme .tool-ring-card {
 .tool-ring-card.is-active {
   z-index: 3;
 }
+
+/* ==========================================================================
+   Valocrypt Feature Card, REPWake Sign-In Helper, Archive & Feedback States
+   ========================================================================== */
+.vc-signin-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.vc-signin-helper {
+  font-size: 0.74rem;
+  color: #9BA3B5;
+}
+
+body.light-theme .vc-signin-helper {
+  color: #475569;
+}
+
+.vc-valocrypt-media {
+  min-height: 360px;
+}
+
+.vc-valocrypt-screen-frame {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 14px;
+  padding: 6px;
+  background: #0C0F16;
+  border: 1px solid #242C3D;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+
+.vc-valocrypt-screen-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.view-all-projects-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.view-all-projects-btn {
+  min-width: 220px;
+}
+
+.projects-archive-page {
+  padding-top: 7.5rem;
+  padding-bottom: 4rem;
+}
+
+.archive-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.archive-count-pill {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--border-radius-pill);
+  background: var(--bg-glass-card);
+  border: 1px solid var(--border-glass);
+}
+
+.archive-count-pill strong {
+  color: var(--color-accent);
+}
+
+.feedback-empty-state {
+  background: var(--bg-glass-card);
+  border: 1px dashed var(--border-glass-hover);
+  border-radius: var(--border-radius-lg);
+  padding: 2.25rem 1.75rem;
+  text-align: center;
+}
+
+.feedback-empty-state h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.feedback-empty-state p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.feedback-status {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-green);
+  margin: 0 0 0.75rem;
+}
+
+.feedback-status.is-error {
+  color: #f87171;
+}
+
+/* Remove CSS transition on the ring itself so continuous rAF turntable glides at 60fps */
+.tools-carousel-ring {
+  transition: none !important;
+}
+
+@media (max-width: 768px) {
+  .vc-signin-group {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .vc-signin-helper {
+    text-align: center;
+  }
+}

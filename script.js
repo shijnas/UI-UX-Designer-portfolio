@@ -814,35 +814,37 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Default Initial Reviews
-    const defaultReviews = [
-      {
-        name: "James Carter",
-        role: "CEO, Finova",
-        rating: 5,
-        comment: "Shijnas is a fantastic designer! He delivered high-quality work on time and understood our requirements perfectly."
-      },
-      {
-        name: "Sarah Williams",
-        role: "Product Manager, TechFlow",
-        rating: 5,
-        comment: "Great communication, amazing designs, and very professional. Highly recommended for any UI/UX project!"
-      }
-    ];
+    const feedbackStatus = document.getElementById('feedbackStatus');
+    const submitFeedbackBtn = document.getElementById('submitFeedbackBtn');
 
-    // Load from LocalStorage
-    let reviews = JSON.parse(localStorage.getItem('shijnas_portfolio_reviews'));
-    if (!reviews || reviews.length === 0) {
-      reviews = defaultReviews;
-      localStorage.setItem('shijnas_portfolio_reviews', JSON.stringify(reviews));
+    function setFeedbackStatus(msg, isError) {
+      if (!feedbackStatus) return;
+      feedbackStatus.textContent = msg;
+      feedbackStatus.hidden = !msg;
+      feedbackStatus.classList.toggle('is-error', Boolean(isError));
     }
 
-    // Render Review Cards
-    function renderReviews() {
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function renderReviews(approvedReviews) {
       feedbackList.innerHTML = '';
-      reviews.forEach(review => {
-        const starStr = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
-        
+      if (!approvedReviews || approvedReviews.length === 0) {
+        feedbackList.innerHTML = `
+          <div class="feedback-empty-state">
+            <h4>No approved reviews yet</h4>
+            <p>Submitted feedback appears here after Shijnas reviews and approves it.</p>
+          </div>
+        `;
+        return;
+      }
+
+      approvedReviews.forEach(review => {
+        const rating = Math.min(5, Math.max(1, parseInt(review.rating, 10) || 5));
+        const starStr = '★'.repeat(rating) + '☆'.repeat(5 - rating);
         const reviewItem = document.createElement('div');
         reviewItem.className = 'feedback-item';
         reviewItem.innerHTML = `
@@ -850,47 +852,68 @@ document.addEventListener('DOMContentLoaded', () => {
             <span class="stars">${starStr}</span>
           </div>
           <p class="feedback-item-text">
-            "${review.comment}"
+            "${escapeHtml(review.comment || '')}"
           </p>
           <div class="feedback-item-client">
-            <span class="client-name">${review.name}</span>
-            ${review.role ? `<span class="client-role">${review.role}</span>` : ''}
+            <span class="client-name">${escapeHtml(review.name || '')}</span>
+            ${review.role ? `<span class="client-role">${escapeHtml(review.role)}</span>` : ''}
           </div>
         `;
         feedbackList.appendChild(reviewItem);
       });
     }
-    renderReviews();
 
-    // Form Submission
-    feedbackForm.addEventListener('submit', (e) => {
+    renderReviews([]);
+
+    fetch('/api/feedback')
+      .then(res => (res.ok ? res.json() : { reviews: [] }))
+      .then(data => renderReviews(Array.isArray(data.reviews) ? data.reviews : []))
+      .catch(() => renderReviews([]));
+
+    feedbackForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      
       const nameVal = document.getElementById('feedbackName').value.trim();
       const roleVal = document.getElementById('feedbackRole').value.trim();
       const commentVal = document.getElementById('feedbackComment').value.trim();
-      const ratingVal = parseInt(feedbackRatingValue.value);
+      const ratingVal = parseInt(feedbackRatingValue.value, 10) || 5;
 
-      if (!nameVal || !commentVal) return;
+      if (!nameVal || !commentVal) {
+        setFeedbackStatus('Please enter your name and feedback comment.', true);
+        return;
+      }
 
-      const newReview = {
-        name: nameVal,
-        role: roleVal,
-        rating: ratingVal,
-        comment: commentVal
-      };
+      if (submitFeedbackBtn) submitFeedbackBtn.disabled = true;
+      setFeedbackStatus('Submitting feedback...', false);
 
-      // Add to beginning of list
-      reviews.unshift(newReview);
-      localStorage.setItem('shijnas_portfolio_reviews', JSON.stringify(reviews));
+      try {
+        const res = await fetch('/api/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: nameVal,
+            role: roleVal,
+            rating: ratingVal,
+            comment: commentVal,
+          }),
+        });
+        const payload = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(payload.error || 'Unable to submit feedback right now.');
+        }
 
-      // Reset Form
-      feedbackForm.reset();
-      selectedRating = 5;
-      feedbackRatingValue.value = 5;
-      updateStars(5);
-
-      renderReviews();
+        feedbackForm.reset();
+        selectedRating = 5;
+        feedbackRatingValue.value = 5;
+        updateStars(5);
+        setFeedbackStatus(
+          payload.message || 'Thank you! Your feedback has been submitted and will appear once approved.',
+          false
+        );
+      } catch (err) {
+        setFeedbackStatus(err.message || 'Unable to submit feedback right now.', true);
+      } finally {
+        if (submitFeedbackBtn) submitFeedbackBtn.disabled = false;
+      }
     });
 
     // Keep primary hero title stable and readable from first render (no partial typing or layout shift)
@@ -1196,7 +1219,45 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 // ============================================================================
-// Tools I Use: 3D Circular Ring Carousel
+// Hero Project Count Sync & Clean URL Section Navigation
+// ============================================================================
+(() => {
+  if (window.self !== window.top) return;
+
+  function initNavigationAndStats() {
+    const heroCountEl = document.getElementById('heroProjectCount');
+    if (heroCountEl && Array.isArray(window.PORTFOLIO_PROJECTS)) {
+      heroCountEl.textContent = String(window.PORTFOLIO_PROJECTS.length);
+    }
+
+    const sectionIds = new Set(['hero', 'projects', 'about', 'services', 'process', 'testimonials', 'contact']);
+    document.addEventListener('click', (e) => {
+      const anchor = e.target.closest('a[href^="#"]');
+      if (!anchor) return;
+      const hash = anchor.getAttribute('href');
+      if (!hash || hash === '#' || hash === '#repwake') return;
+      const id = hash.slice(1);
+      if (!sectionIds.has(id)) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initNavigationAndStats);
+  } else {
+    initNavigationAndStats();
+  }
+})();
+
+// ============================================================================
+// Tools I Use: Continuous 3D Circular Turntable Carousel
 // ============================================================================
 (() => {
   if (window.self !== window.top) return;
@@ -1206,6 +1267,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ring = document.getElementById('toolsCarouselRing');
     const prevBtn = document.getElementById('toolsPrevBtn');
     const nextBtn = document.getElementById('toolsNextBtn');
+    const toggleBtn = document.getElementById('toolsToggleBtn');
     const statusEl = document.getElementById('toolsCarouselStatus');
     if (!carousel || !ring) return;
 
@@ -1213,8 +1275,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const count = cards.length;
     if (count === 0) return;
 
+    const theta = 360 / count;
+    const FULL_ROTATION_MS = 90000; // 90 seconds per full 360° turntable revolution
+    const DEG_PER_MS = 360 / FULL_ROTATION_MS;
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let step = 0;
+
+    let angleDeg = 0; // Continuous ring rotation angle (no jump/reset)
+    let targetAngleDeg = null; // Used for smooth manual step glide
+    let userPaused = false;
+    let isVisibleInViewport = true;
+    let rafId = null;
+    let lastTs = null;
+    let lastActiveIdx = -1;
+
     let touchStartX = 0;
     let touchStartY = 0;
     let pointerStartX = 0;
@@ -1226,14 +1299,25 @@ document.addEventListener('DOMContentLoaded', () => {
       return 480;
     }
 
-    function activeIndex() {
-      return ((step % count) + count) % count;
+    function getActiveIndex(deg) {
+      const rawStep = Math.round(deg / theta);
+      return ((rawStep % count) + count) % count;
+    }
+
+    function updateToggleUI() {
+      if (!toggleBtn) return;
+      const pauseIcon = toggleBtn.querySelector('.icon-pause');
+      const playIcon = toggleBtn.querySelector('.icon-play');
+      const paused = userPaused || reducedMotionQuery.matches;
+      toggleBtn.setAttribute('aria-pressed', String(paused));
+      toggleBtn.setAttribute('aria-label', paused ? 'Play carousel rotation' : 'Pause carousel rotation');
+      if (pauseIcon) pauseIcon.style.display = paused ? 'none' : 'block';
+      if (playIcon) playIcon.style.display = paused ? 'block' : 'none';
     }
 
     function layoutRing() {
-      const active = activeIndex();
       const isReduced = reducedMotionQuery.matches;
-      const theta = 360 / count;
+      const active = getActiveIndex(angleDeg);
       const radius = getRadius();
 
       if (isReduced) {
@@ -1245,7 +1329,7 @@ document.addEventListener('DOMContentLoaded', () => {
           card.setAttribute('aria-current', i === active ? 'true' : 'false');
         });
       } else {
-        ring.style.transform = `translateZ(-${radius}px) rotateY(${-step * theta}deg)`;
+        ring.style.transform = `translateZ(-${radius}px) rotateY(${-angleDeg.toFixed(3)}deg)`;
         cards.forEach((card, i) => {
           card.style.transform = `rotateY(${i * theta}deg) translateZ(${radius}px)`;
           const dist = Math.min(
@@ -1259,42 +1343,108 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
-      const activeCard = cards[active];
-      const name = activeCard.dataset.toolName || '';
-      const cat = activeCard.dataset.toolCategory || '';
-      if (statusEl) {
-        statusEl.textContent = `${active + 1} / ${count} · ${cat} — ${name}`;
+      if (active !== lastActiveIdx) {
+        lastActiveIdx = active;
+        const activeCard = cards[active];
+        const name = activeCard.dataset.toolName || '';
+        const cat = activeCard.dataset.toolCategory || '';
+        if (statusEl) {
+          statusEl.textContent = `${active + 1} / ${count} · ${cat} — ${name}`;
+        }
       }
     }
 
-    function go(delta) {
-      step += delta;
+    function shouldAnimate() {
+      return !reducedMotionQuery.matches && !document.hidden && isVisibleInViewport && (!userPaused || targetAngleDeg !== null);
+    }
+
+    function tick(now) {
+      if (!shouldAnimate()) {
+        rafId = null;
+        lastTs = null;
+        return;
+      }
+      if (lastTs === null) lastTs = now;
+      const dt = Math.min(now - lastTs, 100);
+      lastTs = now;
+
+      if (targetAngleDeg !== null) {
+        const diff = targetAngleDeg - angleDeg;
+        if (Math.abs(diff) < 0.15) {
+          angleDeg = targetAngleDeg;
+          targetAngleDeg = null;
+        } else {
+          angleDeg += diff * Math.min(1, dt * 0.014);
+        }
+      } else if (!userPaused) {
+        angleDeg += dt * DEG_PER_MS;
+      }
+
       layoutRing();
-      if (reducedMotionQuery.matches) {
-        cards[activeIndex()].scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function ensureLoop() {
+      if (rafId === null && shouldAnimate()) {
+        lastTs = null;
+        rafId = requestAnimationFrame(tick);
       }
     }
 
-    if (prevBtn) prevBtn.addEventListener('click', () => go(-1));
-    if (nextBtn) nextBtn.addEventListener('click', () => go(1));
+    function stopLoop() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      lastTs = null;
+    }
+
+    function stepBy(deltaSteps) {
+      const baseAngle = targetAngleDeg !== null ? targetAngleDeg : angleDeg;
+      const nearestStep = Math.round(baseAngle / theta);
+      const nextAngle = (nearestStep + deltaSteps) * theta;
+      if (reducedMotionQuery.matches) {
+        angleDeg = nextAngle;
+        layoutRing();
+        cards[getActiveIndex(angleDeg)].scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
+      } else {
+        targetAngleDeg = nextAngle;
+        ensureLoop();
+      }
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => stepBy(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => stepBy(1));
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        userPaused = !userPaused;
+        updateToggleUI();
+        if (userPaused && targetAngleDeg === null) {
+          stopLoop();
+        } else {
+          ensureLoop();
+        }
+      });
+    }
 
     cards.forEach((card, i) => {
       card.addEventListener('click', () => {
-        const active = activeIndex();
+        const active = getActiveIndex(targetAngleDeg !== null ? targetAngleDeg : angleDeg);
         if (i === active) return;
         const forward = (i - active + count) % count;
         const backward = (active - i + count) % count;
-        go(forward <= backward ? forward : -backward);
+        stepBy(forward <= backward ? forward : -backward);
       });
     });
 
     carousel.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        go(-1);
+        stepBy(-1);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        go(1);
+        stepBy(1);
       }
     });
 
@@ -1308,7 +1458,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-        go(dx < 0 ? 1 : -1);
+        stepBy(dx < 0 ? 1 : -1);
       }
     }, { passive: true });
 
@@ -1326,16 +1476,37 @@ document.addEventListener('DOMContentLoaded', () => {
       pointerDown = false;
       const dx = e.clientX - pointerStartX;
       if (Math.abs(dx) > 40) {
-        go(dx < 0 ? 1 : -1);
+        stepBy(dx < 0 ? 1 : -1);
       }
     });
 
-    window.addEventListener('resize', layoutRing, { passive: true });
-    if (reducedMotionQuery.addEventListener) {
-      reducedMotionQuery.addEventListener('change', layoutRing);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopLoop();
+      else ensureLoop();
+    });
+
+    if (window.IntersectionObserver) {
+      const io = new IntersectionObserver((entries) => {
+        isVisibleInViewport = entries[0].isIntersecting;
+        if (isVisibleInViewport) ensureLoop();
+        else stopLoop();
+      }, { threshold: 0.05 });
+      io.observe(carousel);
     }
 
+    window.addEventListener('resize', layoutRing, { passive: true });
+    if (reducedMotionQuery.addEventListener) {
+      reducedMotionQuery.addEventListener('change', () => {
+        updateToggleUI();
+        layoutRing();
+        if (reducedMotionQuery.matches) stopLoop();
+        else ensureLoop();
+      });
+    }
+
+    updateToggleUI();
     layoutRing();
+    ensureLoop();
   }
 
   if (document.readyState === 'loading') {
