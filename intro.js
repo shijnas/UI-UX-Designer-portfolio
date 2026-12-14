@@ -423,6 +423,9 @@
           hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
         }, 180);
       });
+      window.addEventListener('load', () => {
+        hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }, { once: true });
       return;
     }
 
