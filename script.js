@@ -418,6 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- 6c. Slider: Slide to Open Portfolio (Pointer + Touch + Keyboard) ---
   let isDragging = false;
+  let isUnlocking = false;
   let activePointerId = null;
   let startX = 0;
   let maxDrag = 0;
@@ -460,7 +461,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const startDrag = (e) => {
       if (e.button !== undefined && e.button !== 0) return;
-      if (iphoneScreen && iphoneScreen.classList.contains('unlocked')) return;
+      if (isUnlocking || (iphoneScreen && iphoneScreen.classList.contains('unlocked'))) return;
       isDragging = true;
       activePointerId = e.pointerId;
       startX = e.clientX;
@@ -527,6 +528,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- 6d. Face ID & Screen Unlock Transition ---
   function triggerFaceIDUnlock() {
+    if (isUnlocking || (iphoneScreen && iphoneScreen.classList.contains('unlocked'))) return;
+    isUnlocking = true;
     if (lockIcon) lockIcon.style.display = 'none';
     if (faceidScanner) faceidScanner.style.display = 'flex';
 
@@ -534,7 +537,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dynamicIsland.style.width = '110px';
       setTimeout(() => {
         dynamicIsland.style.width = '';
-      }, 1000);
+      }, 750);
     }
 
     setTimeout(() => {
@@ -543,38 +546,44 @@ document.addEventListener('DOMContentLoaded', () => {
         faceidCheckmark.style.transform = 'scale(1.1)';
         faceidCheckmark.style.transition = 'transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
       }
-      
+
       const rings = document.querySelectorAll('.faceid-scanner .ring');
       rings.forEach(r => r.style.display = 'none');
 
       setTimeout(() => {
         if (iphoneScreen) iphoneScreen.classList.add('unlocked');
-        
+        isUnlocking = false;
+
         if (dynamicIsland) {
           dynamicIsland.style.transform = 'scale(1.05)';
           setTimeout(() => {
             dynamicIsland.style.transform = 'scale(1)';
-          }, 300);
+          }, 250);
         }
-      }, 400);
+      }, 260);
 
-    }, 900);
+    }, 520);
   }
 
   // --- 6e. Lock Again Mechanisms (Power Button / Menu Lock) ---
   function lockIPhone() {
-    if (!iphoneScreen.classList.contains('unlocked') && !iphoneScreen.classList.contains('blackout')) return;
+    if (!iphoneScreen || (!iphoneScreen.classList.contains('unlocked') && !iphoneScreen.classList.contains('blackout'))) return;
 
+    isUnlocking = false;
+    currentDragX = 0;
     iphoneScreen.classList.add('blackout');
-    
+
     if (dynamicIsland) {
       dynamicIsland.classList.remove('expanded');
     }
 
     setTimeout(() => {
       iphoneScreen.classList.remove('unlocked');
-      
-      if (sliderThumb) sliderThumb.style.transform = 'translateX(0)';
+
+      if (sliderThumb) {
+        sliderThumb.style.transform = 'translateX(0)';
+        sliderThumb.setAttribute('aria-valuenow', '0');
+      }
       if (sliderBgGlow) sliderBgGlow.style.width = '0';
       if (sliderText) sliderText.style.opacity = '1';
 
@@ -587,7 +596,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => {
         iphoneScreen.classList.remove('blackout');
       }, 150);
-    }, 300);
+    }, 280);
   }
 
   if (powerBtn) {
@@ -930,10 +939,51 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Keep primary hero title stable and readable from first render (no partial typing or layout shift)
+    // Cycling Hero Title (starts with Software Developer, static on reduced motion)
     const typedRole = document.getElementById('typedRole');
     if (typedRole) {
-      typedRole.textContent = 'Full-Stack Web & Mobile App Developer';
+      const roles = [
+        'Software Developer',
+        'Full-Stack Web Developer',
+        'Mobile App Developer',
+        'UI/UX Designer'
+      ];
+      typedRole.textContent = roles[0];
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reducedMotion) {
+        let roleIndex = 0;
+        let charIndex = roles[0].length;
+        let isDeleting = true;
+
+        function typeEffect() {
+          const currentRole = roles[roleIndex];
+          let delay = 85;
+
+          if (isDeleting) {
+            charIndex = Math.max(0, charIndex - 1);
+            typedRole.textContent = currentRole.substring(0, charIndex);
+            delay = 42;
+            if (charIndex === 0) {
+              isDeleting = false;
+              roleIndex = (roleIndex + 1) % roles.length;
+              delay = 360;
+            }
+          } else {
+            charIndex = Math.min(currentRole.length, charIndex + 1);
+            typedRole.textContent = currentRole.substring(0, charIndex);
+            delay = 78;
+            if (charIndex === currentRole.length) {
+              isDeleting = true;
+              delay = 2400; // Hold completed title long enough to read
+            }
+          }
+
+          setTimeout(typeEffect, delay);
+        }
+
+        setTimeout(typeEffect, 2400);
+      }
     }
 
     // --- 6g. Dynamic 3-Phones Iframe Scaling System ---

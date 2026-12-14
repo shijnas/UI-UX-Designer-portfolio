@@ -4933,3 +4933,34 @@ body.dark-theme .tool-logo-invert {
     transform-origin: left center;
   }
 }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hero-subtitle {
+  min-height: 2.1rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .hero-subtitle {
+    min-height: 3.1rem;
+    align-items: flex-start;
+  }
+}
+
+button.slider-thumb {
+  border: none;
+  padding: 0;
+}
