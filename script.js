@@ -1247,6 +1247,16 @@ document.addEventListener('DOMContentLoaded', () => {
         history.replaceState(null, '', window.location.pathname + window.location.search);
       }
     });
+
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash;
+      if (!hash || hash === '#repwake') return;
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'auto', block: 'start' });
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    });
   }
 
   if (document.readyState === 'loading') {

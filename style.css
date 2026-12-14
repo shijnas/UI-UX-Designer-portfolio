@@ -4767,3 +4767,13 @@ body.light-theme .vc-signin-helper {
     text-align: center;
   }
 }
+
+.projects-archive-page {
+  overflow-x: hidden;
+}
+
+.projects-archive-page .projects-header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
