@@ -610,62 +610,88 @@ body.intro-active .header {
   left: 50%;
   transform: translate(-50%, -50%);
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(1.65rem, 4.4vw, 4rem);
-  font-weight: 800;
-  line-height: 1.15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
   text-align: center;
-  width: min(92vw, 1100px);
-  white-space: normal;
+  width: min(92vw, 960px);
   z-index: 10;
   pointer-events: none;
   will-change: opacity, transform;
   opacity: 1;
 }
 
-/* UI/UX text: Liquid Glass Effect with White-Purple Moving Gradient */
-.text-liquid-glass {
-  position: relative;
-  /* Round the font sharp edges organically like liquid glass drops using SVG Filter */
-  filter: url(#liquid-glass-filter) drop-shadow(0 8px 18px rgba(139, 92, 246, 0.45));
-  
-  /* White to Purple moving gradient fill */
-  background: linear-gradient(90deg, #ffffff, #e9d5ff, #c084fc, #a855f7, #ffffff);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shine-move-white-purple 4s linear infinite;
-  
-  /* High-gloss speculative white edge border outline for glass refraction rim */
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
-  letter-spacing: 0.05em;
-  padding-right: 0.05em;
+.cin-intro-name {
+  font-size: clamp(2.2rem, 6.2vw, 4.9rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
 }
 
-@keyframes shine-move-white-purple {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
+.cin-name-shijnas {
+  color: #e9d5ff;
+  text-shadow: 0 0 26px rgba(168, 85, 247, 0.72), 0 0 56px rgba(138, 58, 255, 0.36);
 }
 
-/* Designer text: Purple Moving Gradient */
-.text-moving-gradient {
-  background: linear-gradient(90deg, #a855f7, #6d28d9, #d8b4fe, #818cf8, #a855f7);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shine-move-purple 3.5s linear infinite;
-  text-shadow: 0 0 15px rgba(168, 85, 247, 0.35);
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+.cin-name-yunus {
+  color: #ffffff;
 }
 
-@keyframes shine-move-purple {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
+.cin-intro-role {
+  font-size: clamp(0.9rem, 2vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(248, 247, 249, 0.85);
+  animation: cinRoleFadeIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+@keyframes cinRoleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body.light-theme .cin-name-shijnas {
+  color: #7c3aed;
+  text-shadow: 0 0 24px rgba(138, 58, 255, 0.32);
+}
+
+body.light-theme .cin-name-yunus {
+  color: #12101a;
+}
+
+body.light-theme .cin-intro-role {
+  color: #475569;
 }
 
 @media (max-width: 768px) {
   .cin-intro-title {
-    font-size: clamp(1.35rem, 6vw, 2.2rem);
     width: 92vw;
+    gap: 0.45rem;
+  }
+
+  .cin-intro-name {
+    font-size: clamp(1.85rem, 9.2vw, 2.75rem);
+  }
+
+  .cin-intro-role {
+    font-size: clamp(0.76rem, 3.2vw, 1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cin-intro-role {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
