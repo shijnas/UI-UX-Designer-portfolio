@@ -391,6 +391,12 @@ document.addEventListener('DOMContentLoaded', () => {
   if (iphoneContainer) {
     iphoneContainer.addEventListener('mousemove', (e) => {
       if (isDragging) return;
+      if (sliderContainer?.contains(e.target)) {
+        isHovered = false;
+        targetRotateX = 0;
+        targetRotateY = 0;
+        return;
+      }
       isHovered = true;
       iphoneContainer.classList.remove('float-idle');
       
@@ -422,6 +428,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let isUnlocking = false;
   let activePointerId = null;
   let startX = 0;
+  let startedOnThumb = false;
   let maxDrag = 0;
   let currentDragX = 0;
 
@@ -461,11 +468,12 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const startDrag = (e) => {
-      if (e.button !== undefined && e.button !== 0) return;
+      if (!e.isPrimary || e.button !== 0 || isDragging) return;
       if (isUnlocking || (iphoneScreen && iphoneScreen.classList.contains('unlocked'))) return;
       isDragging = true;
       activePointerId = e.pointerId;
       startX = e.clientX;
+      startedOnThumb = sliderThumb.contains(e.target);
       currentDragX = 0;
 
       // Keep the 3D phone steady while dragging so slider geometry never shifts
@@ -482,21 +490,21 @@ document.addEventListener('DOMContentLoaded', () => {
       maxDrag = Math.max(40, Math.round(trackRect.width - thumbRect.width - 6));
       sliderThumb.style.transition = 'none';
       if (sliderBgGlow) sliderBgGlow.style.transition = 'none';
-      if (sliderThumb.setPointerCapture) {
-        try { sliderThumb.setPointerCapture(e.pointerId); } catch {}
+      if (sliderContainer.setPointerCapture) {
+        try { sliderContainer.setPointerCapture(e.pointerId); } catch {}
       }
-      window.addEventListener('pointermove', doDrag);
-      window.addEventListener('pointerup', endDrag);
-      window.addEventListener('pointercancel', cancelDrag);
+      window.addEventListener('pointermove', doDrag, true);
+      window.addEventListener('pointerup', endDrag, true);
+      window.addEventListener('pointercancel', cancelDrag, true);
       e.preventDefault();
     };
 
     const cleanupDragListeners = () => {
-      window.removeEventListener('pointermove', doDrag);
-      window.removeEventListener('pointerup', endDrag);
-      window.removeEventListener('pointercancel', cancelDrag);
-      if (sliderThumb.releasePointerCapture && activePointerId !== null) {
-        try { sliderThumb.releasePointerCapture(activePointerId); } catch {}
+      window.removeEventListener('pointermove', doDrag, true);
+      window.removeEventListener('pointerup', endDrag, true);
+      window.removeEventListener('pointercancel', cancelDrag, true);
+      if (sliderContainer.hasPointerCapture?.(activePointerId)) {
+        sliderContainer.releasePointerCapture(activePointerId);
       }
       activePointerId = null;
     };
@@ -527,10 +535,10 @@ document.addEventListener('DOMContentLoaded', () => {
       isDragging = false;
       cleanupDragListeners();
 
-      const movedDist = Math.abs(e.clientX - startX);
-      if (currentDragX >= maxDrag * 0.7) {
+      const releaseOffset = e.clientX - startX;
+      if (releaseOffset >= maxDrag * 0.7) {
         completeSliderUnlock();
-      } else if (movedDist < 6 && currentDragX < 6) {
+      } else if (Math.abs(releaseOffset) < 6 && currentDragX < 6 && startedOnThumb) {
         // Click/tap fallback on the arrow for visitors who cannot drag
         completeSliderUnlock();
       } else {
@@ -538,8 +546,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    sliderThumb.addEventListener('pointerdown', startDrag);
-    sliderThumb.addEventListener('lostpointercapture', cancelDrag);
+    sliderContainer.addEventListener('pointerdown', startDrag);
+    sliderContainer.addEventListener('lostpointercapture', cancelDrag);
     sliderThumb.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space' || e.key === 'ArrowRight') {
         e.preventDefault();
