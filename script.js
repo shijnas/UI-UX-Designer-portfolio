@@ -414,36 +414,109 @@ document.addEventListener('DOMContentLoaded', () => {
   let ignorePointerClick = false;
   let isUnlocking = false;
 
+  const lockscreenFooter = document.querySelector('.lockscreen-footer');
+  const lockscreenOverlay = document.querySelector('.lockscreen-overlay');
   if (phoneSwipeUp) {
-    phoneSwipeUp.addEventListener('pointerdown', (event) => {
-      if (!event.isPrimary || event.button !== 0 || isUnlocking) return;
-      swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    const swipeSurface = lockscreenFooter || phoneSwipeUp;
+
+    const resetSwipeVisual = () => {
+      if (lockscreenOverlay) {
+        lockscreenOverlay.style.transition = 'transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1)';
+        lockscreenOverlay.style.transform = 'translateY(0)';
+      }
+    };
+
+    // Keep flashlight and camera shortcuts independently usable inside .lockscreen-footer
+    document.querySelectorAll('.btn-flashlight, .btn-camera').forEach((btn) => {
+      btn.addEventListener('pointerdown', (e) => e.stopPropagation());
+    });
+
+    const onSwipeMove = (event) => {
+      if (!swipeStart || event.pointerId !== swipeStart.id) return;
+      const dy = swipeStart.y - event.clientY;
+      if (lockscreenOverlay && dy > 0) {
+        lockscreenOverlay.style.transition = 'none';
+        lockscreenOverlay.style.transform = `translateY(-${Math.min(28, dy * 0.28).toFixed(1)}px)`;
+      }
+    };
+
+    const cleanupSwipe = () => {
+      window.removeEventListener('pointermove', onSwipeMove);
+      window.removeEventListener('pointerup', onSwipeEnd);
+      window.removeEventListener('pointercancel', cancelSwipe);
+      if (swipeStart && swipeSurface.releasePointerCapture) {
+        try { swipeSurface.releasePointerCapture(swipeStart.id); } catch {}
+      }
+      swipeStart = null;
+    };
+
+    const onSwipeEnd = (event) => {
+      if (!swipeStart || event.pointerId !== swipeStart.id) return;
+      const up = swipeStart.y - event.clientY;
+      const across = Math.abs(event.clientX - swipeStart.x);
+      const startedOnButton = phoneSwipeUp.contains(event.target) || swipeStart.onButton;
+      cleanupSwipe();
+      ignorePointerClick = Math.abs(up) > 8 || across > 8;
+
+      if (up >= 36 && up > across * 1.2) {
+        if (lockscreenOverlay) {
+          lockscreenOverlay.style.transition = 'transform 0.2s ease';
+          lockscreenOverlay.style.transform = 'translateY(-24px)';
+        }
+        triggerFaceIDUnlock();
+      } else if (startedOnButton && Math.abs(up) <= 8 && across <= 8) {
+        triggerFaceIDUnlock();
+      } else {
+        resetSwipeVisual();
+      }
+    };
+
+    const cancelSwipe = (event) => {
+      if (!swipeStart || event.pointerId !== swipeStart.id) return;
+      cleanupSwipe();
+      ignorePointerClick = true;
+      resetSwipeVisual();
+    };
+
+    swipeSurface.addEventListener('pointerdown', (event) => {
+      if (!event.isPrimary || (event.button !== undefined && event.button !== 0) || isUnlocking) return;
+      if (iphoneScreen && iphoneScreen.classList.contains('unlocked')) return;
+      if (event.target.closest('.btn-flashlight, .btn-camera')) return;
+
+      swipeStart = {
+        id: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        onButton: phoneSwipeUp.contains(event.target),
+      };
       ignorePointerClick = false;
       isHovered = false;
       targetRotateX = 0;
       targetRotateY = 0;
+      currentRotateX = 0;
+      currentRotateY = 0;
+      if (iphone3DWrapper) iphone3DWrapper.style.transform = '';
       iphoneContainer?.classList.remove('float-idle');
-      phoneSwipeUp.setPointerCapture(event.pointerId);
+
+      if (swipeSurface.setPointerCapture) {
+        try { swipeSurface.setPointerCapture(event.pointerId); } catch {}
+      }
+      window.addEventListener('pointermove', onSwipeMove);
+      window.addEventListener('pointerup', onSwipeEnd);
+      window.addEventListener('pointercancel', cancelSwipe);
     });
 
-    phoneSwipeUp.addEventListener('pointerup', (event) => {
-      if (event.pointerId !== swipeStart?.id) return;
-      const up = swipeStart.y - event.clientY;
-      const across = Math.abs(event.clientX - swipeStart.x);
-      swipeStart = null;
-      ignorePointerClick = Math.abs(up) > 8 || across > 8;
-      if (up >= 35 && up > across) triggerFaceIDUnlock();
-    });
+    swipeSurface.addEventListener('lostpointercapture', cancelSwipe);
 
-    const cancelSwipe = (event) => {
-      if (event.pointerId !== swipeStart?.id) return;
-      swipeStart = null;
-      ignorePointerClick = true;
-    };
-    phoneSwipeUp.addEventListener('pointercancel', cancelSwipe);
-    phoneSwipeUp.addEventListener('lostpointercapture', cancelSwipe);
+    phoneSwipeUp.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ' || event.code === 'Space' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        event.stopPropagation();
+        triggerFaceIDUnlock();
+      }
+    });
     phoneSwipeUp.addEventListener('click', (event) => {
-      if (event.detail === 0 || !ignorePointerClick) triggerFaceIDUnlock();
+      if (event.detail === 0) triggerFaceIDUnlock();
     });
   }
 
@@ -499,6 +572,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     setTimeout(() => {
       iphoneScreen.classList.remove('unlocked');
+      if (lockscreenOverlay) {
+        lockscreenOverlay.style.transition = '';
+        lockscreenOverlay.style.transform = '';
+      }
 
       if (lockIcon) lockIcon.style.display = 'block';
       if (faceidScanner) faceidScanner.style.display = 'none';

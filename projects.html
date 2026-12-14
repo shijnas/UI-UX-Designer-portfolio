@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>All Projects | Shijnas Yunus — Full-Stack Web &amp; Mobile App Developer</title>
+  <title>Projects | Shijnas Yunus — Software Developer</title>
   <meta name="description" content="Explore REPWake, Valocrypt, and selected full-stack web, mobile app, and UI/UX design projects by Shijnas Yunus.">
   <link rel="canonical" href="https://shijnas.vercel.app/projects">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="All Projects | Shijnas Yunus">
+  <meta property="og:title" content="Projects | Shijnas Yunus — Software Developer">
   <meta property="og:description" content="Explore REPWake, Valocrypt, and selected full-stack web, mobile app, and UI/UX design projects by Shijnas Yunus.">
   <meta property="og:url" content="https://shijnas.vercel.app/projects">
   <meta property="og:image" content="https://shijnas.vercel.app/assets/og-preview.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="All Projects | Shijnas Yunus">
+  <meta name="twitter:title" content="Projects | Shijnas Yunus — Software Developer">
   <meta name="twitter:description" content="Explore REPWake, Valocrypt, and selected full-stack web, mobile app, and UI/UX design projects by Shijnas Yunus.">
   <meta name="twitter:image" content="https://shijnas.vercel.app/assets/og-preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1.8">
+  <link rel="stylesheet" href="style.css?v=2.0">
   <link rel="stylesheet" href="ezio-ai.css?v=1.3">
 </head>
 <body class="dark-theme">
@@ -35,8 +35,8 @@
       <nav class="nav-menu" id="navMenu">
         <div class="nav-highlight" id="navHighlight"></div>
         <a href="/#hero" class="nav-link">Home</a>
-        <a href="/projects" class="nav-link active">Work</a>
         <a href="/#about" class="nav-link">About</a>
+        <a href="/projects" class="nav-link active">Work</a>
         <a href="/#services" class="nav-link">Services</a>
         <a href="/#process" class="nav-link">Process</a>
         <a href="/#testimonials" class="nav-link">Feedback</a>
@@ -166,10 +166,10 @@
               </a>
               <span class="vc-signin-helper">Sign in to download the REPWake APK</span>
             </div>
-            <a href="/#repwake" class="vc-btn-link">
+            <button type="button" id="openRepwakeModalBtn" class="vc-btn-link">
               <span>View Case Study</span>
               <svg class="vc-arrow-right" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
+            </button>
           </div>
         </div>
       </article>
@@ -368,7 +368,7 @@
           <div class="project-image-wrapper project-ezio-interactive">
             <picture>
               <source media="(max-width: 1024px)" srcset="assets/mobile/project-ezio-m.webp" type="image/webp">
-              <img src="assets/project-ezio.jpg" alt="EZIO AI Assistant" class="project-img" loading="lazy" decoding="async">
+              <img src="assets/project-ezio.jpg" alt="SPINLUXE Casino Experience" class="project-img" loading="lazy" decoding="async">
             </picture>
             <div class="ezio-screen-container">
               <picture class="phone-screen-screenshot">
@@ -447,6 +447,135 @@
     </div>
   </footer>
 
+  <!-- REPWake Case Study Modal (ported from Valocrypt showcase) -->
+  <div id="repwakeModal" class="vc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="repwakeModalTitle" hidden>
+    <div class="vc-modal-panel">
+      <div class="vc-modal-header">
+        <div class="vc-modal-title-group">
+          <img src="assets/repwake/repwake-icon.png" alt="" class="vc-modal-icon">
+          <div>
+            <div class="vc-modal-kicker">
+              <span class="vc-kicker-slash">/C</span>
+              <span>ANDROID APPLICATION · ON-DEVICE AI</span>
+              <span class="vc-repwake-verified-badge">VERIFIED RELEASE · v1.0</span>
+            </div>
+            <h3 id="repwakeModalTitle" class="vc-modal-title">REPWake — Earn Your Silence</h3>
+          </div>
+        </div>
+        <button type="button" id="closeRepwakeModalIcon" class="vc-icon-btn" aria-label="Close case study">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="vc-modal-banner">
+        <img src="assets/repwake/repwake-home.jpg" alt="REPWake — Earn Your Silence screen" class="vc-modal-screen">
+        <img src="assets/repwake/repwake-bg.jpg" alt="REPWake — Earn Your Silence artwork" class="vc-modal-artwork">
+      </div>
+
+      <div class="vc-modal-sections">
+        <div>
+          <h4>Problem &amp; Challenge</h4>
+          <p>
+            Conventional alarm clocks rely on simple tap-to-dismiss gestures that allow users to snooze repeatedly and deepen sleep inertia, while cloud-backed camera fitness tools compromise bedside privacy.
+          </p>
+        </div>
+        <div>
+          <h4>Engineering &amp; Architecture</h4>
+          <p>
+            Engineered a zero-network Kotlin and Jetpack Compose application running Google MediaPipe Pose Landmarker (33 skeletal landmarks at ~20 FPS in volatile RAM), CameraX analysis, Room SQLite, and a monotonic 5-second silence credit accumulator anchored to SystemClock.elapsedRealtime().
+          </p>
+        </div>
+        <div>
+          <h4 class="vc-outcome-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            Verification &amp; Outcome
+          </h4>
+          <p>
+            29/29 unit tests passing, zero internet permissions in the Android manifest, exact Doze-bypass alarm scheduling (USE_EXACT_ALARM), Android 8.0+ adaptive Liquid Glass UI, and R8 release optimization.
+          </p>
+        </div>
+      </div>
+
+      <div class="vc-modal-tech-box">
+        <div class="vc-modal-tech-grid">
+          <div>
+            <span>Package ID</span>
+            <strong>com.repwake</strong>
+          </div>
+          <div>
+            <span>Version</span>
+            <strong>v1.0 (Build 1)</strong>
+          </div>
+          <div>
+            <span>Min Android</span>
+            <strong>Android 8.0+ (API 26)</strong>
+          </div>
+          <div>
+            <span>APK File Size</span>
+            <strong>53.0 MB (55526410 bytes)</strong>
+          </div>
+          <div>
+            <span>Release Date</span>
+            <strong>12/12/2026</strong>
+          </div>
+          <div>
+            <span>Verification</span>
+            <strong class="vc-verified-text">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              Verified Release
+            </strong>
+          </div>
+        </div>
+        <div class="vc-modal-tech-note">
+          <span>Release Notes</span>
+          <p>REPWake v1.0 (Build 1): Offline-first Kotlin &amp; Jetpack Compose Android wake-up alarm with on-device MediaPipe pose tracking, CameraX analysis, Room SQLite, and exact Doze-bypass alarm scheduling.</p>
+        </div>
+        <div class="vc-modal-checksum">
+          <span>SHA-256 Checksum</span>
+          <code>0003F90A0133065B8535B0A2707DCD22BDAF06907D09896AEA121CEEFF37BB91</code>
+        </div>
+      </div>
+
+      <div class="vc-modal-footer">
+        <a href="https://valocrypt.vercel.app/signup?mode=signin&next=work" target="_blank" rel="noopener noreferrer" class="vc-btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Sign in to Valocrypt</span>
+        </a>
+        <button type="button" id="closeRepwakeModalBtn" class="vc-btn-secondary">Close Case Study</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const modal = document.getElementById('repwakeModal');
+      const openBtn = document.getElementById('openRepwakeModalBtn');
+      const closeIcon = document.getElementById('closeRepwakeModalIcon');
+      const closeBtn = document.getElementById('closeRepwakeModalBtn');
+      if (!modal) return;
+      let lastFocus = null;
+      const open = () => {
+        lastFocus = document.activeElement;
+        document.body.classList.add('repwake-modal-open');
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (closeIcon) closeIcon.focus();
+      };
+      const close = () => {
+        if (modal.hidden) return;
+        modal.hidden = true;
+        document.body.classList.remove('repwake-modal-open');
+        document.body.style.overflow = '';
+        if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+      };
+      if (openBtn) openBtn.addEventListener('click', open);
+      if (closeIcon) closeIcon.addEventListener('click', close);
+      if (closeBtn) closeBtn.addEventListener('click', close);
+      modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) close(); });
+    });
+  </script>
   <script src="projects-data.js?v=1.0" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -503,6 +632,11 @@
             if (!entry.isIntersecting) return;
             const iframe = entry.target.querySelector('iframe[data-src]');
             if (iframe && iframe.getAttribute('src') === 'about:blank') {
+              iframe.style.opacity = '0';
+              iframe.style.transition = 'opacity 0.35s ease';
+              iframe.addEventListener('load', () => {
+                iframe.style.opacity = '1';
+              }, { once: true });
               iframe.setAttribute('src', iframe.getAttribute('data-src'));
             }
             io.unobserve(entry.target);

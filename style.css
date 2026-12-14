@@ -4920,3 +4920,50 @@ body.dark-theme .tool-logo-invert {
   background: currentColor;
   box-shadow: 0 1px 3px #0008;
 }
+
+/* ==========================================================================
+   Projects Page Consistency, Immediate Screenshots & Phone Swipe-Up Zone
+   ========================================================================== */
+@media (min-width: 769px) {
+  .projects-grid .phone-screen-screenshot {
+    display: block !important;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+  }
+
+  .projects-grid .phone-screen-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .projects-grid .phone-screen-iframe,
+  .projects-grid .mac-screen-iframe,
+  .projects-grid .travel-screen-iframe,
+  .projects-grid .health-screen-iframe,
+  .projects-grid .ezio-screen-iframe,
+  .projects-grid .gametesting-screen-iframe {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+}
+
+.projects-grid .project-phones-wrapper {
+  aspect-ratio: 4 / 3;
+}
+
+.lockscreen-footer {
+  touch-action: none;
+  padding-top: 2rem;
+  cursor: grab;
+  user-select: none;
+}
+
+.quick-shortcuts {
+  position: relative;
+  z-index: 4;
+}
