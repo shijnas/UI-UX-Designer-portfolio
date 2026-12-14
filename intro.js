@@ -399,6 +399,30 @@
     const intro = $('cinematic-intro');
     if (!intro) return;
 
+    const hash = window.location.hash;
+    const hashTarget = hash && hash.length > 1 ? document.querySelector(hash) : null;
+    if (hashTarget) {
+      introDone = true;
+      finishTriggered = true;
+      lazyLoadProjectIframes();
+      const mw = $('main-wrapper');
+      if (mw) {
+        mw.style.opacity = '1';
+        mw.style.visibility = 'visible';
+        mw.style.pointerEvents = 'all';
+        mw.classList.add('intro-done');
+      }
+      intro.remove();
+      const sb = $('intro-skip-btn');
+      if (sb) sb.remove();
+      document.body.classList.remove('intro-active');
+      document.body.style.overflow = '';
+      requestAnimationFrame(() => {
+        hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
+      });
+      return;
+    }
+
     // Optimize sensitivity for mobile/touch screens to make scrolling much faster and snappier
     if (window.innerWidth <= 768) {
       CFG.touchSensitivity = 0.0012; // Balanced fast scroll progression on swipes (~3.5x faster)
