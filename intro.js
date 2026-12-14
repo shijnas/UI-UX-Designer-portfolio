@@ -419,6 +419,9 @@
       document.body.style.overflow = '';
       requestAnimationFrame(() => {
         hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
+        setTimeout(() => {
+          hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }, 180);
       });
       return;
     }

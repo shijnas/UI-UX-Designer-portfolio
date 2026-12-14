@@ -238,6 +238,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   sections.forEach(s => scrollspyObserver.observe(s));
 
+  // Ensure Contact is highlighted when scrolled to the bottom of the page
+  window.addEventListener('scroll', () => {
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48) {
+      let contactLink = null;
+      navLinks.forEach(link => {
+        if (link.getAttribute('href') === '#contact') {
+          link.classList.add('active');
+          contactLink = link;
+        } else {
+          link.classList.remove('active');
+        }
+      });
+      if (contactLink && !isMouseOverNav) updateHighlight(contactLink);
+    }
+  }, { passive: true });
+
   // Initialize scroll-reveal active state for Hero section on load
   const heroElements = document.querySelectorAll('.hero-section .fade-in');
   heroElements.forEach((el, index) => {
@@ -877,50 +893,10 @@ document.addEventListener('DOMContentLoaded', () => {
       renderReviews();
     });
 
-    // --- Typewriter Hero Subtitle Rotation ---
+    // Keep primary hero title stable and readable from first render (no partial typing or layout shift)
     const typedRole = document.getElementById('typedRole');
     if (typedRole) {
-      const roles = [
-        'Full-Stack Web & Mobile App Developer',
-        'UI/UX Designer',
-        'Android App Developer'
-      ];
-      let roleIndex = 0;
-      let charIndex = roles[roleIndex].length;
-      let isDeleting = true; // Start with deleting the pre-rendered text
-      let typingSpeed = 100;
-
-      function typeEffect() {
-        const currentRole = roles[roleIndex];
-        
-        if (isDeleting) {
-          // Remove character
-          typedRole.textContent = currentRole.substring(0, charIndex - 1);
-          charIndex--;
-          typingSpeed = 50; // Deleting is faster
-        } else {
-          // Add character
-          typedRole.textContent = currentRole.substring(0, charIndex + 1);
-          charIndex++;
-          typingSpeed = 100;
-        }
-
-        if (!isDeleting && charIndex === currentRole.length) {
-          // Pause at the end of the word
-          typingSpeed = 2000;
-          isDeleting = true;
-        } else if (isDeleting && charIndex === 0) {
-          isDeleting = false;
-          // Move to the next role
-          roleIndex = (roleIndex + 1) % roles.length;
-          typingSpeed = 500; // Small pause before typing next word
-        }
-
-        setTimeout(typeEffect, typingSpeed);
-      }
-      
-      // Start typing loop after 2 seconds
-      setTimeout(typeEffect, 2000);
+      typedRole.textContent = 'Full-Stack Web & Mobile App Developer';
     }
 
     // --- 6g. Dynamic 3-Phones Iframe Scaling System ---
@@ -1216,5 +1192,155 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('DOMContentLoaded', initRepwakeModal);
   } else {
     initRepwakeModal();
+  }
+})();
+
+// ============================================================================
+// Tools I Use: 3D Circular Ring Carousel
+// ============================================================================
+(() => {
+  if (window.self !== window.top) return;
+
+  function initToolsCarousel() {
+    const carousel = document.getElementById('toolsCarousel');
+    const ring = document.getElementById('toolsCarouselRing');
+    const prevBtn = document.getElementById('toolsPrevBtn');
+    const nextBtn = document.getElementById('toolsNextBtn');
+    const statusEl = document.getElementById('toolsCarouselStatus');
+    if (!carousel || !ring) return;
+
+    const cards = Array.from(ring.querySelectorAll('.tool-ring-card'));
+    const count = cards.length;
+    if (count === 0) return;
+
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let step = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let pointerStartX = 0;
+    let pointerDown = false;
+
+    function getRadius() {
+      if (window.innerWidth <= 640) return 310;
+      if (window.innerWidth <= 1024) return 400;
+      return 480;
+    }
+
+    function activeIndex() {
+      return ((step % count) + count) % count;
+    }
+
+    function layoutRing() {
+      const active = activeIndex();
+      const isReduced = reducedMotionQuery.matches;
+      const theta = 360 / count;
+      const radius = getRadius();
+
+      if (isReduced) {
+        ring.style.transform = '';
+        cards.forEach((card, i) => {
+          card.style.transform = '';
+          card.classList.toggle('is-active', i === active);
+          card.classList.remove('is-neighbor', 'is-back');
+          card.setAttribute('aria-current', i === active ? 'true' : 'false');
+        });
+      } else {
+        ring.style.transform = `translateZ(-${radius}px) rotateY(${-step * theta}deg)`;
+        cards.forEach((card, i) => {
+          card.style.transform = `rotateY(${i * theta}deg) translateZ(${radius}px)`;
+          const dist = Math.min(
+            (i - active + count) % count,
+            (active - i + count) % count
+          );
+          card.classList.toggle('is-active', dist === 0);
+          card.classList.toggle('is-neighbor', dist === 1 || dist === 2);
+          card.classList.toggle('is-back', dist > 2);
+          card.setAttribute('aria-current', dist === 0 ? 'true' : 'false');
+        });
+      }
+
+      const activeCard = cards[active];
+      const name = activeCard.dataset.toolName || '';
+      const cat = activeCard.dataset.toolCategory || '';
+      if (statusEl) {
+        statusEl.textContent = `${active + 1} / ${count} · ${cat} — ${name}`;
+      }
+    }
+
+    function go(delta) {
+      step += delta;
+      layoutRing();
+      if (reducedMotionQuery.matches) {
+        cards[activeIndex()].scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
+      }
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => go(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => go(1));
+
+    cards.forEach((card, i) => {
+      card.addEventListener('click', () => {
+        const active = activeIndex();
+        if (i === active) return;
+        const forward = (i - active + count) % count;
+        const backward = (active - i + count) % count;
+        go(forward <= backward ? forward : -backward);
+      });
+    });
+
+    carousel.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        go(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        go(1);
+      }
+    });
+
+    carousel.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    carousel.addEventListener('touchend', (e) => {
+      if (reducedMotionQuery.matches) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        go(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    carousel.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') return;
+      pointerDown = true;
+      pointerStartX = e.clientX;
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!pointerDown || e.pointerType === 'touch' || reducedMotionQuery.matches) {
+        pointerDown = false;
+        return;
+      }
+      pointerDown = false;
+      const dx = e.clientX - pointerStartX;
+      if (Math.abs(dx) > 40) {
+        go(dx < 0 ? 1 : -1);
+      }
+    });
+
+    window.addEventListener('resize', layoutRing, { passive: true });
+    if (reducedMotionQuery.addEventListener) {
+      reducedMotionQuery.addEventListener('change', layoutRing);
+    }
+
+    layoutRing();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initToolsCarousel);
+  } else {
+    initToolsCarousel();
   }
 })();

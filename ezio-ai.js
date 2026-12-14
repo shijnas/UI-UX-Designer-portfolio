@@ -29,7 +29,7 @@
       linkedin: 'https://www.linkedin.com/in/shijnas-yunus-911192332/',
       instagram: 'https://www.instagram.com/shij_nas_07',
       github: 'https://github.com/shijnas',
-      resume: 'assets/resume.pdf',
+      resume: 'assets/Shijnas_Yunus_CV.pdf',
     },
     education: [
       {
@@ -74,10 +74,13 @@
       },
     ],
     skills: {
-      design: ['Figma', 'Adobe XD', 'Adobe Photoshop', 'Adobe Illustrator', 'Framer', 'Miro', 'UI Design', 'UX Research', 'Wireframing', 'Prototyping', 'Design Systems'],
-      frontend: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design', 'Glassmorphism', 'CSS Animations', 'DOM Manipulation'],
-      tools: ['Notion', 'Jira', 'GitHub', 'Miro', 'Framer'],
-      qa: ['Game Testing', 'QA Documentation', 'Bug Reporting', 'Test Cases', 'Device Testing', 'Regression Testing'],
+      design: ['Figma', 'Adobe XD', 'Adobe Photoshop', 'Adobe Illustrator', 'Framer', 'Wireframing', 'Prototyping', 'Design Systems'],
+      frontend: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design', 'Glassmorphism', 'CSS Animations'],
+      backend: ['Node.js', 'REST APIs', 'JWT Authentication', 'Role-Based Access Control'],
+      databases: ['PostgreSQL (database)', 'Supabase (platform)', 'Neon (platform)', 'Room (Android local persistence)'],
+      mobile: ['Kotlin', 'Jetpack Compose', 'CameraX', 'MediaPipe Pose'],
+      deployment: ['Git', 'GitHub', 'Vercel'],
+      qa: ['Game Testing', 'QA Documentation', 'Bug Reporting', 'Cross-Device Testing', 'Regression Testing'],
     },
     projects: [
       {
@@ -122,12 +125,12 @@
       },
     ],
     process: [
-      { step: 1, name: 'Research', detail: 'I start by deeply understanding user needs, business goals, and competitors through surveys, interviews, and competitive analysis.' },
-      { step: 2, name: 'Ideation', detail: 'I brainstorm solutions using mind-maps, mood boards, and sketches to explore multiple design directions.' },
-      { step: 3, name: 'Wireframing', detail: 'I create low-fidelity wireframes to define layout, information architecture, and user flows before any visual design.' },
-      { step: 4, name: 'UI Design', detail: 'High-fidelity, pixel-perfect designs in Figma with proper typography, color systems, and component libraries.' },
-      { step: 5, name: 'Prototyping', detail: 'Interactive Figma prototypes are created to simulate real user interactions and test the experience.' },
-      { step: 6, name: 'Testing & Handoff', detail: 'User testing sessions, feedback loops, and final developer handoff with design specs and assets.' },
+      { step: 1, name: 'Requirements & Research', detail: 'Clarifying goals, user needs, and technical scope before building.' },
+      { step: 2, name: 'UX & Interface Design', detail: 'User flows, wireframes, and Figma systems built for real use.' },
+      { step: 3, name: 'Frontend & Mobile Build', detail: 'Responsive web interfaces and native Android screens in Kotlin & Compose.' },
+      { step: 4, name: 'Backend & Databases', detail: 'REST APIs, auth, PostgreSQL, Supabase, Neon, and Android Room storage.' },
+      { step: 5, name: 'Testing & QA', detail: 'Cross-device, API, and edge-case checks for reliable releases.' },
+      { step: 6, name: 'Deployment & Launch', detail: 'Git workflows, Vercel production shipping, and post-launch verification.' },
     ],
     certifications: [
       { name: 'UI/UX Design Fundamentals', issuer: 'Self-study & online platforms', year: '2022' },
@@ -186,9 +189,9 @@
     },
     {
       id: 'skills',
-      patterns: [/\b(skills?|know|expertise|proficient|good at|strongest|technologies|tech stack|what (can|do) (you|he) (do|know|use))\b/i],
+      patterns: [/\b(skills?|know|expertise|proficient|good at|strongest|technologies|tech stack|database|databases|sql|postgres|supabase|neon|room|what (can|do) (you|he) (do|know|use))\b/i],
       respond: () =>
-        `Shijnas' skill set spans **design**, **frontend development**, and **QA**:\n\n**Design Tools:** ${KB.skills.design.slice(0, 7).join(', ')}\n**Frontend:** ${KB.skills.frontend.join(', ')}\n**QA / Testing:** ${KB.skills.qa.slice(0, 4).join(', ')}\n**Productivity:** ${KB.skills.tools.join(', ')}`,
+        `Shijnas' skill set covers the full product stack:\n\n**Design:** Figma, Adobe XD, Photoshop, Illustrator\n**Frontend:** HTML5, CSS3, JavaScript, Responsive Design\n**Backend:** Node.js, REST APIs, JWT Authentication\n**Databases & Storage:** PostgreSQL (database), Supabase & Neon (platforms), Room (Android local persistence)\n**Mobile:** Kotlin, Jetpack Compose, CameraX, MediaPipe Pose\n**Development & Deployment:** Git, GitHub, Vercel`,
     },
     {
       id: 'figma',
@@ -280,7 +283,7 @@
       id: 'tools_list',
       patterns: [/\b(tools?|software|app(s|lication)?|use|what (tools|software))\b/i],
       respond: () =>
-        `Shijnas' toolkit:\n\n**Design:** Figma · Adobe XD · Photoshop · Illustrator · Framer\n**Collaboration:** Miro · Notion · Jira\n**Version Control:** GitHub\n**Frontend:** VS Code · HTML/CSS/JS`,
+        `Shijnas' toolkit across the full lifecycle:\n\n**Design:** Figma · Adobe XD · Photoshop & Illustrator\n**Frontend:** HTML5 · CSS3 · JavaScript\n**Backend:** Node.js · REST APIs · JWT Auth\n**Databases & Storage:** PostgreSQL (database) · Supabase & Neon (platforms) · Room (Android local persistence)\n**Mobile:** Kotlin · Jetpack Compose · CameraX · MediaPipe Pose\n**Development & Deployment:** Git · GitHub · Vercel`,
     },
   ];
 
@@ -550,7 +553,7 @@
           const bubble = appendMsg('bot', result.message, messagesEl);
           const dlBtn = document.createElement('a');
           dlBtn.href = KB.contact.resume;
-          dlBtn.download = 'Shijnas_Yunus_Resume.pdf';
+          dlBtn.download = 'Shijnas_Yunus_CV.pdf';
           dlBtn.className = 'ezio-project-card-link';
           dlBtn.style.display = 'inline-flex';
           dlBtn.style.alignItems = 'center';
@@ -563,7 +566,7 @@
           dlBtn.style.textDecoration = 'none';
           dlBtn.style.fontSize = '13px';
           dlBtn.style.fontWeight = '600';
-          dlBtn.innerHTML = `📄 Download Resume`;
+          dlBtn.innerHTML = `📄 Download CV`;
           bubble.appendChild(document.createElement('br'));
           bubble.appendChild(dlBtn);
           isTyping = false;
