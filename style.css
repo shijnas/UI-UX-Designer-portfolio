@@ -4733,9 +4733,6 @@ body {
   pointer-events: none !important;
 }
 
-.slider-container,
-
-
 .ios-back-arrow {
   background: transparent;
   border: none;
@@ -4966,4 +4963,9 @@ body.dark-theme .tool-logo-invert {
 .quick-shortcuts {
   position: relative;
   z-index: 4;
+}
+
+.iphone-lockscreen {
+  touch-action: none;
+  user-select: none;
 }
