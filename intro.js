@@ -15,9 +15,9 @@
   }
 
   const CFG = {
-    lerpSpeed:         0.062,         // Responsive, smooth inertia glide (~20% faster)
-    scrollSensitivity: 0.00036,
-    touchSensitivity:  0.00045,
+    lerpSpeed:         0.072,         // Responsive, smooth inertia glide
+    scrollSensitivity: 0.00072,
+    touchSensitivity:  0.00095,
   };
 
   const S = {
@@ -280,7 +280,7 @@
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
       finishIntro();
-    }, 650);
+    }, 450);
   }
 
   function onResize() {
@@ -457,8 +457,8 @@
 
     // Optimize sensitivity for mobile/touch screens to make scrolling faster and snappier
     if (window.innerWidth <= 768) {
-      CFG.touchSensitivity = 0.00155;
-      CFG.lerpSpeed = 0.095;
+      CFG.touchSensitivity = 0.0024;
+      CFG.lerpSpeed = 0.1;
     }
 
     document.body.classList.add('intro-active');

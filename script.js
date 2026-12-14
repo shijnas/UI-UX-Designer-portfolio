@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     lockscreen.addEventListener('pointerdown', (event) => {
-      if (!event.isPrimary || event.button !== 0 || isUnlocking ||
+      if (!event.isPrimary || (event.button !== undefined && event.button !== 0) || isUnlocking ||
           iphoneScreen?.classList.contains('blackout') ||
           iphoneScreen?.classList.contains('unlocked') ||
           event.target.closest('.btn-flashlight, .btn-camera')) return;
@@ -434,8 +434,6 @@ document.addEventListener('DOMContentLoaded', () => {
       isHovered = false;
       targetRotateX = 0;
       targetRotateY = 0;
-      const captureTarget = phoneSwipeUp.contains(event.target) ? phoneSwipeUp : lockscreen;
-      try { captureTarget.setPointerCapture(event.pointerId); } catch {}
     });
 
     window.addEventListener('pointerup', (event) => {
@@ -449,7 +447,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, true);
 
     window.addEventListener('pointercancel', cancelSwipe, true);
-    lockscreen.addEventListener('lostpointercapture', cancelSwipe);
 
     phoneSwipeUp.addEventListener('click', (event) => {
       if (event.detail === 0 || !ignorePointerClick) triggerFaceIDUnlock();

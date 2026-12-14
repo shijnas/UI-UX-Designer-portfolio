@@ -5051,3 +5051,64 @@ body.dark-theme .tool-logo-invert {
     padding: 1rem;
   }
 }
+
+/* ==========================================================================
+   Additional Tablet Landscape, Foldable & Power Button Polish
+   ========================================================================== */
+.iphone-power-button {
+  width: 8px;
+  right: -5px;
+  z-index: 25;
+}
+
+.iphone-lockscreen {
+  touch-action: none;
+}
+
+@media (max-width: 1024px), (max-height: 820px) {
+  .hero-section {
+    align-items: flex-start !important;
+    min-height: auto !important;
+    padding-top: calc(var(--header-height) + 4.75rem) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .ezio-trigger {
+    width: 44px !important;
+    height: 44px !important;
+    bottom: 12px !important;
+    left: 12px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .logo-dot {
+    display: none !important;
+  }
+
+  .header-container {
+    gap: 0.35rem;
+    padding: 0.4rem 0.65rem;
+  }
+
+  .logo-text {
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-contact-me {
+    padding: 0.36rem 0.58rem;
+    font-size: 0.7rem;
+  }
+
+  .theme-toggle,
+  .mobile-toggle {
+    width: 32px;
+    height: 32px;
+  }
+
+  .tool-ring-card.is-back {
+    opacity: 0 !important;
+  }
+}
