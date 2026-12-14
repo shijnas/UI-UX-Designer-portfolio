@@ -416,86 +416,107 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- 6c. Slider: Slide to Open Portfolio ---
+  // --- 6c. Slider: Slide to Open Portfolio (Pointer + Touch + Keyboard) ---
   let isDragging = false;
+  let activePointerId = null;
   let startX = 0;
   let maxDrag = 0;
+  let currentDragX = 0;
 
-  if (sliderThumb) {
+  if (sliderThumb && sliderContainer) {
+    const resetSlider = () => {
+      currentDragX = 0;
+      sliderThumb.setAttribute('aria-valuenow', '0');
+      sliderThumb.style.transition = 'transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1)';
+      sliderThumb.style.transform = 'translateX(0)';
+      if (sliderBgGlow) {
+        sliderBgGlow.style.transition = 'width 0.3s';
+        sliderBgGlow.style.width = '0';
+      }
+      if (sliderText) {
+        sliderText.style.transition = 'opacity 0.3s';
+        sliderText.style.opacity = '1';
+      }
+    };
+
+    const completeSliderUnlock = () => {
+      const trackWidth = sliderContainer.clientWidth || 180;
+      const thumbWidth = sliderThumb.clientWidth || 32;
+      const targetX = Math.max(0, trackWidth - thumbWidth - 6);
+      currentDragX = targetX;
+      sliderThumb.setAttribute('aria-valuenow', '100');
+      sliderThumb.style.transition = 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)';
+      sliderThumb.style.transform = `translateX(${targetX}px)`;
+      if (sliderBgGlow) {
+        sliderBgGlow.style.transition = 'width 0.2s';
+        sliderBgGlow.style.width = '100%';
+      }
+      if (sliderText) {
+        sliderText.style.transition = 'opacity 0.2s';
+        sliderText.style.opacity = '0';
+      }
+      triggerFaceIDUnlock();
+    };
+
     const startDrag = (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      if (iphoneScreen && iphoneScreen.classList.contains('unlocked')) return;
       isDragging = true;
-      startX = (e.type === 'touchstart') ? e.touches[0].clientX : e.clientX;
-      const trackWidth = sliderContainer.clientWidth;
-      const thumbWidth = sliderThumb.clientWidth;
-      maxDrag = trackWidth - thumbWidth - 6;
+      activePointerId = e.pointerId;
+      startX = e.clientX;
+      currentDragX = 0;
+      const trackWidth = sliderContainer.clientWidth || 180;
+      const thumbWidth = sliderThumb.clientWidth || 32;
+      maxDrag = Math.max(40, trackWidth - thumbWidth - 6);
       sliderThumb.style.transition = 'none';
       if (sliderBgGlow) sliderBgGlow.style.transition = 'none';
-      
-      document.addEventListener('mousemove', doDrag);
-      document.addEventListener('mouseup', endDrag);
-      document.addEventListener('touchmove', doDrag, { passive: false });
-      document.addEventListener('touchend', endDrag);
+      if (sliderThumb.setPointerCapture) {
+        try { sliderThumb.setPointerCapture(e.pointerId); } catch {}
+      }
+      e.preventDefault();
     };
 
     const doDrag = (e) => {
-      if (!isDragging) return;
-      if (e.cancelable) e.preventDefault();
-      
-      const currentX = (e.type === 'touchmove') ? e.touches[0].clientX : e.clientX;
-      let deltaX = currentX - startX;
-      
+      if (!isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+      let deltaX = e.clientX - startX;
       if (deltaX < 0) deltaX = 0;
       if (deltaX > maxDrag) deltaX = maxDrag;
+      currentDragX = deltaX;
 
       sliderThumb.style.transform = `translateX(${deltaX}px)`;
-      
-      // Glow and fade slider text based on drag progress
-      const percent = deltaX / maxDrag;
+      const percent = maxDrag > 0 ? deltaX / maxDrag : 0;
+      sliderThumb.setAttribute('aria-valuenow', String(Math.round(percent * 100)));
       if (sliderBgGlow) sliderBgGlow.style.width = `${percent * 100}%`;
-      if (sliderText) sliderText.style.opacity = `${1 - percent * 1.5}`;
+      if (sliderText) sliderText.style.opacity = `${Math.max(0, 1 - percent * 1.4)}`;
     };
 
-    const endDrag = () => {
-      if (!isDragging) return;
+    const endDrag = (e) => {
+      if (!isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
       isDragging = false;
-      
-      document.removeEventListener('mousemove', doDrag);
-      document.removeEventListener('mouseup', endDrag);
-      document.removeEventListener('touchmove', doDrag);
-      document.removeEventListener('touchend', endDrag);
-
-      const currentTransform = window.getComputedStyle(sliderThumb).transform;
-      let currentX = 0;
-      if (currentTransform !== 'none') {
-        const matrix = new WebKitCSSMatrix(currentTransform);
-        currentX = matrix.m41;
+      if (sliderThumb.releasePointerCapture && activePointerId !== null) {
+        try { sliderThumb.releasePointerCapture(activePointerId); } catch {}
       }
+      activePointerId = null;
 
-      // Check unlock threshold (75%)
-      if (currentX >= maxDrag * 0.75) {
-        sliderThumb.style.transition = 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)';
-        sliderThumb.style.transform = `translateX(${maxDrag}px)`;
-        if (sliderBgGlow) {
-          sliderBgGlow.style.transition = 'width 0.2s';
-          sliderBgGlow.style.width = '100%';
-        }
-        triggerFaceIDUnlock();
+      if (currentDragX >= maxDrag * 0.7) {
+        completeSliderUnlock();
       } else {
-        sliderThumb.style.transition = 'transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1)';
-        sliderThumb.style.transform = 'translateX(0)';
-        if (sliderBgGlow) {
-          sliderBgGlow.style.transition = 'width 0.3s';
-          sliderBgGlow.style.width = '0';
-        }
-        if (sliderText) {
-          sliderText.style.transition = 'opacity 0.3s';
-          sliderText.style.opacity = '1';
-        }
+        resetSlider();
       }
     };
 
-    sliderThumb.addEventListener('mousedown', startDrag);
-    sliderThumb.addEventListener('touchstart', startDrag, { passive: true });
+    sliderThumb.addEventListener('pointerdown', startDrag);
+    sliderThumb.addEventListener('pointermove', doDrag);
+    sliderThumb.addEventListener('pointerup', endDrag);
+    sliderThumb.addEventListener('pointercancel', endDrag);
+    sliderThumb.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        if (iphoneScreen && !iphoneScreen.classList.contains('unlocked')) {
+          completeSliderUnlock();
+        }
+      }
+    });
   }
 
   // --- 6d. Face ID & Screen Unlock Transition ---
@@ -662,54 +683,56 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================================================
-  // Custom Liquid Glass Cursor Logic (Arrow Pointer + Trail)
+  // Custom Liquid Glass Cursor Logic (Arrow Pointer + Hand + Trail)
   // ==========================================================================
   const cursorArrow = document.getElementById('cursorArrow');
   const cursorTrail = document.getElementById('cursorTrail');
-  
-  if (cursorArrow && cursorTrail) {
+  const canUseCustomCursor =
+    cursorArrow &&
+    cursorTrail &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (canUseCustomCursor) {
+    document.body.classList.add('custom-cursor-active');
     let mouseX = 0;
     let mouseY = 0;
     let trailX = 0;
     let trailY = 0;
     let isLoopActive = false;
     let isMoving = false;
-    
+    const interactiveSelector =
+      'a, button, .clickable, [role="button"], [role="slider"], input, select, textarea, .contact-pill, .nav-link, .btn-contact-me, .social-icon-btn, .toolbar-btn, .scroll-top-btn, .slider-thumb, .tool-ring-card';
+
     window.addEventListener('mousemove', (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
-      
-      // Make visible on first move
+
       if (!isMoving) {
         cursorArrow.style.opacity = '1';
         cursorTrail.style.opacity = '1';
         isMoving = true;
       }
-      
-      // Position the main glass arrow instantly so clicking feels fast and accurate
+
       const isHover = cursorArrow.classList.contains('hover');
       const offsetX = isHover ? 12 : 4.5;
       const offsetY = isHover ? 1.5 : 3;
       cursorArrow.style.transform = `translate3d(${mouseX - offsetX}px, ${mouseY - offsetY}px, 0)`;
-      
-      // Trigger smooth trail LERP loop only if not currently running
+
       if (!isLoopActive) {
         isLoopActive = true;
         animateCursor();
       }
-    });
-    
-    // Smooth LERP loop for lagging trail glass arrow
+    }, { passive: true });
+
     function animateCursor() {
-      const lerpFactor = 0.15; // Smooth trailing lag
+      const lerpFactor = 0.15;
       const diffX = mouseX - trailX;
       const diffY = mouseY - trailY;
-      
+
       const isHover = cursorArrow.classList.contains('hover');
       const offsetX = isHover ? 12 : 4.5;
       const offsetY = isHover ? 1.5 : 3;
 
-      // Exit loop and save CPU/GPU resources if trail caught up and mouse is idle
       if (Math.abs(diffX) < 0.08 && Math.abs(diffY) < 0.08) {
         trailX = mouseX;
         trailY = mouseY;
@@ -717,45 +740,30 @@ document.addEventListener('DOMContentLoaded', () => {
         isLoopActive = false;
         return;
       }
-      
+
       trailX += diffX * lerpFactor;
       trailY += diffY * lerpFactor;
-      
       cursorTrail.style.transform = `translate3d(${trailX - offsetX}px, ${trailY - offsetY}px, 0)`;
-      
       requestAnimationFrame(animateCursor);
     }
-    
-    // Hover effects on interactive elements
-    function addHoverListeners() {
-      const clickables = document.querySelectorAll('a, button, .clickable, [role="button"], input, select, textarea, .contact-pill, .nav-link, .btn-contact-me, .social-icon-btn, .toolbar-btn, .scroll-top-btn');
-      
-      clickables.forEach(item => {
-        item.addEventListener('mouseenter', () => {
-          cursorArrow.classList.add('hover');
-          cursorTrail.classList.add('hover');
-        });
-        item.addEventListener('mouseleave', () => {
-          cursorArrow.classList.remove('hover');
-          cursorTrail.classList.remove('hover');
-        });
-      });
-    }
-    addHoverListeners();
-    
-    // One-time second pass after a short delay to catch late-rendered elements
-    // (avoids expensive MutationObserver on body that ran addHoverListeners on EVERY DOM change)
-    setTimeout(addHoverListeners, 1200);
-    
-    // Hide cursor when it leaves the page window
+
+    // Delegated hover detection handles nested icons/spans cleanly without flashing
+    document.addEventListener('mouseover', (e) => {
+      const hit = e.target.closest(interactiveSelector);
+      cursorArrow.classList.toggle('hover', Boolean(hit));
+      cursorTrail.classList.toggle('hover', Boolean(hit));
+    });
+
     document.addEventListener('mouseleave', () => {
       cursorArrow.style.opacity = '0';
       cursorTrail.style.opacity = '0';
     });
-    
+
     document.addEventListener('mouseenter', () => {
-      cursorArrow.style.opacity = '1';
-      cursorTrail.style.opacity = '1';
+      if (isMoving) {
+        cursorArrow.style.opacity = '1';
+        cursorTrail.style.opacity = '1';
+      }
     });
   }
 

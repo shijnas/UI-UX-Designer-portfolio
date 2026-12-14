@@ -2837,7 +2837,10 @@ body.light-theme .sun-icon {
    Custom Liquid Glass Cursor (Arrow Pointer)
    ========================================================================== */
 @media (min-width: 769px) {
-  html, body, *, *::before, *::after {
+  body.custom-cursor-active,
+  body.custom-cursor-active *,
+  body.custom-cursor-active *::before,
+  body.custom-cursor-active *::after {
     cursor: none !important;
   }
 }
@@ -4781,4 +4784,152 @@ body.light-theme .vc-signin-helper {
 html,
 body {
   overflow-x: clip;
+}
+
+/* ==========================================================================
+   Interactive Phone Slider, Compact Portfolio App & Tool Brand Logos
+   ========================================================================== */
+.cursor-glass-arrow,
+.cursor-glass-trail {
+  pointer-events: none !important;
+}
+
+.iphone-container {
+  z-index: 6 !important;
+  touch-action: pan-y;
+}
+
+.iphone-screen.unlocked .iphone-lockscreen {
+  pointer-events: none !important;
+}
+
+.slider-container,
+.slider-thumb {
+  touch-action: none !important;
+}
+
+.slider-thumb:focus-visible {
+  outline: 2px solid #a855f7;
+  outline-offset: 2px;
+}
+
+.ios-back-arrow {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ios-nav-action-link {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #a855f7;
+  text-decoration: none;
+}
+
+.ios-quick-nav-pill {
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(168, 85, 247, 0.16);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  color: inherit;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ios-project-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ios-project-mini-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: inherit;
+  text-decoration: none;
+}
+
+body.light-theme .ios-project-mini-card {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+.ios-proj-tag {
+  font-size: 0.56rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #22c55e;
+}
+
+.ios-project-mini-card strong {
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.ios-proj-sub {
+  font-size: 0.6rem;
+  opacity: 0.75;
+}
+
+.ios-phone-cta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+
+.ios-phone-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.42rem 0.45rem;
+  border-radius: 8px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+}
+
+body.light-theme .ios-phone-btn {
+  background: rgba(15, 23, 42, 0.08);
+}
+
+.ios-phone-btn-primary {
+  background: #8a3aff !important;
+  color: #ffffff !important;
+}
+
+.tool-ring-icon-dual {
+  width: 68px !important;
+  gap: 6px;
+}
+
+.tool-logo-img {
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+body.dark-theme .tool-logo-invert {
+  filter: invert(1);
+}
+
+@media (max-width: 1180px) and (min-width: 1025px) {
+  .dashboard-widget {
+    transform: scale(0.9);
+    transform-origin: left center;
+  }
 }

@@ -399,6 +399,11 @@
     const intro = $('cinematic-intro');
     if (!intro) return;
 
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finishIntro();
+      return;
+    }
+
     const hash = window.location.hash;
     const hashTarget = hash && hash.length > 1 ? document.querySelector(hash) : null;
     if (hashTarget) {

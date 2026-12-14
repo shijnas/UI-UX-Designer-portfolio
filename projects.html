@@ -4,11 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>All Projects | Shijnas Yunus — Full-Stack Web &amp; Mobile App Developer</title>
-  <meta name="description" content="Complete project archive of Shijnas Yunus — Full-Stack Web &amp; Mobile App Developer and UI/UX Designer.">
+  <meta name="description" content="Explore REPWake, Valocrypt, and selected full-stack web, mobile app, and UI/UX design projects by Shijnas Yunus.">
+  <link rel="canonical" href="https://shijnas.vercel.app/projects">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="All Projects | Shijnas Yunus">
+  <meta property="og:description" content="Explore REPWake, Valocrypt, and selected full-stack web, mobile app, and UI/UX design projects by Shijnas Yunus.">
+  <meta property="og:url" content="https://shijnas.vercel.app/projects">
+  <meta property="og:image" content="https://shijnas.vercel.app/assets/og-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="All Projects | Shijnas Yunus">
+  <meta name="twitter:description" content="Explore REPWake, Valocrypt, and selected full-stack web, mobile app, and UI/UX design projects by Shijnas Yunus.">
+  <meta name="twitter:image" content="https://shijnas.vercel.app/assets/og-preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1.7">
+  <link rel="stylesheet" href="style.css?v=1.8">
   <link rel="stylesheet" href="ezio-ai.css?v=1.3">
 </head>
 <body class="dark-theme">
@@ -483,6 +494,21 @@
           e.preventDefault();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
+      }
+
+      if (window.innerWidth > 768 && window.IntersectionObserver) {
+        const containers = document.querySelectorAll('.phone-screen-container, .mac-screen-container, .travel-screen-container, .health-screen-container, .ezio-screen-container, .gametesting-screen-container');
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const iframe = entry.target.querySelector('iframe[data-src]');
+            if (iframe && iframe.getAttribute('src') === 'about:blank') {
+              iframe.setAttribute('src', iframe.getAttribute('data-src'));
+            }
+            io.unobserve(entry.target);
+          });
+        }, { rootMargin: '80% 0px' });
+        containers.forEach(c => io.observe(c));
       }
     });
   </script>
