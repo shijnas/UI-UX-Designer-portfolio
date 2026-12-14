@@ -1266,69 +1266,11 @@ body.light-theme .sun-icon {
   box-shadow: 0 0 15px rgba(255, 255, 255, 0.8) !important;
 }
 
-.slider-container {
-  width: 100%;
-  height: 38px;
-  background: rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--border-radius-pill);
-  padding: 3px;
-  position: relative;
-  overflow: hidden;
-}
 
-.slider-track {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
-.slider-bg-glow {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg, rgba(138, 58, 255, 0.2) 0%, rgba(59, 130, 246, 0.1) 100%);
-  border-radius: var(--border-radius-pill);
-  pointer-events: none;
-}
 
-.slider-thumb {
-  position: absolute;
-  left: 0;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #000;
-  cursor: grab;
-  z-index: 3;
-}
 
-.slider-thumb:active {
-  cursor: grabbing;
-}
 
-.slider-text {
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.7);
-  background: linear-gradient(90deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,1) 50%, rgba(255,255,255,0.7) 100%);
-  background-size: 200% 100%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  animation: shine-text 2.5s infinite linear;
-  pointer-events: none;
-}
 
 /* HOMESCREEN VIEW */
 .iphone-homescreen {
@@ -2927,10 +2869,6 @@ body.light-theme .lockscreen-wallpaper {
 body.light-theme .lockscreen-status-bar,
 body.light-theme .lockscreen-date,
 body.light-theme .lockscreen-time,
-body.light-theme .slider-text {
-  color: #12101a !important;
-  text-shadow: none !important;
-}
 
 body.light-theme .lock-icon {
   color: #12101a !important;
@@ -2948,15 +2886,7 @@ body.light-theme .icon-battery .battery-level {
   background-color: #12101a !important;
 }
 
-body.light-theme .slider-container {
-  background: rgba(0, 0, 0, 0.06) !important;
-  border-color: rgba(0, 0, 0, 0.08) !important;
-}
 
-body.light-theme .slider-thumb {
-  background: #12101a !important;
-  color: #ffffff !important;
-}
 
 body.light-theme .shortcut-btn {
   background: rgba(0, 0, 0, 0.06) !important;
@@ -4804,14 +4734,7 @@ body {
 }
 
 .slider-container,
-.slider-thumb {
-  touch-action: none !important;
-}
 
-.slider-thumb:focus-visible {
-  outline: 2px solid #a855f7;
-  outline-offset: 2px;
-}
 
 .ios-back-arrow {
   background: transparent;
@@ -4960,7 +4883,40 @@ body.dark-theme .tool-logo-invert {
   }
 }
 
-button.slider-thumb {
-  border: none;
-  padding: 0;
+
+.phone-swipe-up {
+  display: grid;
+  width: 100%;
+  min-height: 44px;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  text-shadow: 0 1px 4px #000;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.phone-swipe-up:active {
+  cursor: grabbing;
+}
+
+.phone-swipe-up:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
+.phone-home-indicator {
+  width: 74px;
+  height: 4px;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 1px 3px #0008;
 }
