@@ -417,14 +417,18 @@
       if (sb) sb.remove();
       document.body.classList.remove('intro-active');
       document.body.style.overflow = '';
+      document.querySelectorAll('.scroll-reveal').forEach(el => el.classList.add('active'));
       requestAnimationFrame(() => {
         hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
         setTimeout(() => {
           hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
-        }, 180);
+        }, 400);
       });
       window.addEventListener('load', () => {
         hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
+        setTimeout(() => {
+          hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }, 250);
       }, { once: true });
       return;
     }
